@@ -46,7 +46,7 @@
             "For External apps in Testing, Google refresh tokens for Gmail access expire after seven days. Reconnect when needed; production publishing and any verification requirements are managed in Google Cloud."
           ],
           "values": {
-            "Application name": "Leon AI"
+            "Application name": "Lumina"
           }
         }
       }

@@ -34,7 +34,7 @@ describe('OpenRouter account sign-in', () => {
     const callback = new URL(authorize.searchParams.get('callback_url')!)
     expect(authorize.origin).toBe('https://openrouter.ai')
     expect(authorize.pathname).toBe('/auth')
-    expect(authorize.searchParams.get('key_label')).toBe('Leon AI')
+    expect(authorize.searchParams.get('key_label')).toBe('Lumina')
     const exchange = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       Response.json(accepted ? { key: 'private-router-key' } : {}, { status: accepted ? 200 : 401 })
     )

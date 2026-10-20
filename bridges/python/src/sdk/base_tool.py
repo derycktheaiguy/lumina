@@ -142,7 +142,7 @@ class BaseTool(ABC):
         )
 
         if not service:
-            raise ValueError("This operation requires a Leon server connection.")
+            raise ValueError("This operation requires a Lumina server connection.")
 
         request = Request(
             service["baseURL"] + endpoint,
@@ -367,7 +367,7 @@ class BaseTool(ABC):
         return env
 
     def execute_command(self, options: ExecuteCommandOptions) -> str:
-        """Execute a command with proper Leon messaging and progress tracking"""
+        """Execute a command with proper Lumina messaging and progress tracking"""
 
         binary_name = options.binary_name
         args = options.args

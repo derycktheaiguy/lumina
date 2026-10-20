@@ -1127,7 +1127,7 @@ export default class ToolUIHandler {
 
       const nameParts = toolCall.name.split('.')
       const toolkitName = toolCall.toolkitName ||
-        this.humanizeToolName(nameParts[0] || 'Leon')
+        this.humanizeToolName(nameParts[0] || 'Lumina')
       const toolName = toolCall.toolName ||
         this.humanizeToolName(nameParts[1] || toolkitName)
       const functionName = nameParts.at(-1) || toolCall.name

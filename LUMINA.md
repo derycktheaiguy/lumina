@@ -10,15 +10,16 @@ want to call their assistant and stores that choice in the local profile.
 - Telemetry is disabled by default, including during installation.
 - The assistant name and interface colors are profile settings.
 - ChatGPT/Codex authorization, API providers, OpenRouter, llama.cpp and SGLang
-  model paths remain available through Leon's provider architecture.
+  model paths remain available through the inherited provider architecture.
 - The animated orb uses profile-configured primary and accent colors.
-- Leon's browser, shell and computer-use tool foundations remain available.
+- Browser, shell and computer-use tool foundations remain available.
 
 ## Compatibility
 
-Internal Leon protocol names, profile paths and tool identifiers are retained
-for now so upstream tools and migrations continue to work. User-facing identity
-comes from the profile configuration.
+Lumina stores its runtime data in `~/.lumina` by default. `LUMINA_HOME` can
+override that location. The legacy `LEON_HOME` variable and a limited number of
+internal Leon protocol names remain compatible so upstream tools and migrations
+continue to work; they are not part of the user-facing identity.
 
 ## Project status
 

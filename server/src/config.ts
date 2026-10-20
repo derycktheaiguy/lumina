@@ -377,6 +377,10 @@ class ConfigManager {
       parsedConfig
     )
 
+    // Keep the legacy key readable while making outbound product telemetry
+    // impossible to enable through old profiles or environment overrides.
+    mergedConfig.telemetry_enabled = false
+
     // Invalid device bindings must not silently turn into local execution.
     if (mergedConfig.satellite !== undefined) {
       const bindings = mergedConfig.satellite?.tools
@@ -484,9 +488,7 @@ class ConfigManager {
     process.env['LEON_AFTER_SPEECH'] = config.after_speech_enabled
       ? 'true'
       : 'false'
-    process.env['LEON_TELEMETRY'] = config.telemetry_enabled
-      ? 'true'
-      : 'false'
+    process.env['LEON_TELEMETRY'] = 'false'
     process.env['LEON_PY_TCP_SERVER_HOST'] = config.python_tcp_server.host
     process.env['LEON_PY_TCP_SERVER_PORT'] = String(
       config.python_tcp_server.port

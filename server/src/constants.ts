@@ -36,7 +36,7 @@ export {
 const PRODUCTION_ENV = 'production'
 const DEVELOPMENT_ENV = 'development'
 
-export const GITHUB_URL = 'https://github.com/leon-ai/leon'
+export const GITHUB_URL = 'https://github.com/derycktheaiguy/lumina'
 export const API_VERSION = 'v1'
 export const TOOL_EXECUTION_WAIT_MS = 10_000
 export const TOOL_EXECUTION_MAX_WAIT_MS = 30_000
@@ -118,7 +118,7 @@ export const SERVER_PATH = path.join(
 )
 export const TMP_PATH = path.join(LEON_HOME_PATH, 'tmp')
 export const SERVER_CORE_PATH = path.join(SERVER_PATH, 'core')
-export const LEON_FILE_PATH = path.join(LEON_HOME_PATH, 'leon.json')
+export const LEON_FILE_PATH = path.join(LEON_HOME_PATH, 'lumina.json')
 export const PROFILE_ERRORS_FILE_PATH = path.join(
   PROFILE_LOGS_PATH,
   'errors.log'
@@ -490,7 +490,7 @@ export const HAS_WAKE_WORD = PROFILE_CONFIG.voice.wake_word_enabled
 export const PYTHON_TCP_SERVER_HOST = PROFILE_CONFIG.python_tcp_server.host
 export const PYTHON_TCP_SERVER_PORT = PROFILE_CONFIG.python_tcp_server.port
 
-export const IS_TELEMETRY_ENABLED = PROFILE_CONFIG.telemetry_enabled
+export const IS_TELEMETRY_ENABLED = false
 
 export const LLM_SKILL_ROUTER_DUTY_SKILL_LIST_PATH = path.join(
   LEON_PROFILE_PATH,

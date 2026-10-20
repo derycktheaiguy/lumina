@@ -35,6 +35,7 @@ export const run: ActionFunction = async function () {
   await leon.answer({
     key: 'help_introduction',
     data: {
+      assistant_name: process.env['LEON_ASSISTANT_NAME'] || 'Lumina',
       list
     }
   })

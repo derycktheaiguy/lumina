@@ -970,7 +970,7 @@ class OpenCodeTool(BaseTool):
         file_extension = ".ts" if bridge == "nodejs" else ".py"
 
         context += "# Leon Skill Development Guidelines\n\n"
-        context += f"You are generating code for Leon AI assistant using **{language}**. Follow these guidelines:\n\n"
+        context += f"You are generating code for the Lumina assistant using **{language}**. Follow these guidelines:\n\n"
         context += f"- **Language**: CRITICAL - Write ALL skill source code in {language} (actions, widgets, utilities, everything)\n"
         context += f"- **Bridge**: Use the {'Node.js' if bridge == 'nodejs' else 'Python'} bridge\n"
         context += f"- **Consistency**: The bridge setting ({bridge}) applies to the ENTIRE skill - all actions, widgets, and utilities must use {language}\n"

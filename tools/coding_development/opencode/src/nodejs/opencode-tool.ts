@@ -1395,7 +1395,7 @@ export default class OpenCodeTool extends Tool {
     const fileExtension = bridge === 'nodejs' ? '.ts' : '.py'
 
     context += '# Leon Skill Development Guidelines\n\n'
-    context += `You are generating code for Leon AI assistant using **${language}**. Follow these guidelines:\n\n`
+    context += `You are generating code for the Lumina assistant using **${language}**. Follow these guidelines:\n\n`
     context += `- **Language**: CRITICAL - Write ALL skill source code in ${language} (actions, widgets, utilities, everything)\n`
     context += `- **Bridge**: Use the ${
       bridge === 'nodejs' ? 'Node.js' : 'Python'

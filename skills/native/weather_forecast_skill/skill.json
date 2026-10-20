@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "description": "Provide quick weather conditions for any location.",
   "author": {
-    "name": "Leon"
+    "name": "Lumina Project"
   },
   "actions": {
     "get_forecast": {

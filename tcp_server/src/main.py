@@ -13,12 +13,14 @@ DEFAULT_TCP_SERVER_PORT = 5_367
 
 
 def resolve_leon_home() -> str:
+    configured_lumina_home = os.getenv("LUMINA_HOME", "").strip()
     configured_leon_home = os.getenv("LEON_HOME", "").strip()
+    configured_home = configured_lumina_home or configured_leon_home
 
-    if configured_leon_home:
-        return os.path.abspath(configured_leon_home)
+    if configured_home:
+        return os.path.abspath(configured_home)
 
-    return os.path.join(os.path.expanduser("~"), ".leon")
+    return os.path.join(os.path.expanduser("~"), ".lumina")
 
 
 def resolve_leon_profile() -> str:
@@ -139,7 +141,7 @@ def _configure_external_libraries(
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Leon TCP server")
+    parser = argparse.ArgumentParser(description="Lumina TCP server")
     parser.add_argument(
         "lang", nargs="?", default="en", help="Language code (e.g. en, fr)"
     )

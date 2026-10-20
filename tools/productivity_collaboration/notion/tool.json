@@ -30,7 +30,7 @@
             "Paste your token here to verify and save your connection."
           ],
           "values": {
-            "Connection name": "Leon AI"
+            "Connection name": "Lumina"
           }
         }
       },
@@ -60,8 +60,7 @@
             "Authorize the connection and select the workspace pages you want to share."
           ],
           "values": {
-            "Connection name": "Leon AI",
-            "Website": "https://getleon.ai"
+            "Connection name": "Lumina"
           }
         }
       }

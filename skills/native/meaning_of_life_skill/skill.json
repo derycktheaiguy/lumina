@@ -4,7 +4,7 @@
   "icon_name": "lightbulb-line",
   "bridge": null,
   "version": "1.0.0",
-  "description": "Leon tells what is the meaning of life.",
+  "description": "The assistant shares its take on the meaning of life.",
   "author": {
     "name": "Louis Grenard",
     "email": "louis@getleon.ai",

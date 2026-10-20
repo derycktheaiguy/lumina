@@ -500,7 +500,7 @@ function printCheckResult(result) {
 
   LogHelper.title('Checking')
 
-  LogHelper.info('Leon version')
+  LogHelper.info('Lumina version')
   LogHelper.success(String(LEON_VERSION))
 
   LogHelper.info('Environment')
@@ -762,7 +762,7 @@ function printCheckResult(result) {
   if (criticalFailures || !checks.canRun.ok) {
     LogHelper.error('Please fix the errors above')
   } else {
-    LogHelper.success('Hooray! Leon can run correctly')
+    LogHelper.success('Hooray! Lumina can run correctly')
   }
 
   try {

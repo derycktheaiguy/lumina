@@ -1,4 +1,5 @@
 import audioop
+import os
 import time
 import torch
 import numpy as np
@@ -45,7 +46,7 @@ class ASR:
         self.is_recording = False
 
         """
-        Thottle the interrupt Leon's speech callback to avoid sending too many messages to the client
+        Throttle the interrupt callback to avoid sending too many messages to the client
         """
         self.interrupt_leon_speech_callback = ThrottledCallback(
             interrupt_leon_speech_callback, 0.8
@@ -153,7 +154,10 @@ class ASR:
                                 'language': 'en',
                                 'task': 'transcribe',
                                 'condition_on_previous_text': False,
-                                'hotwords': 'talking to Leon'
+                                'hotwords': (
+                                    'talking to '
+                                    + os.getenv('LEON_ASSISTANT_NAME', 'Lumina')
+                                )
                             }
                             if self.device == 'cpu':
                                 transcribe_params['temperature'] = 0

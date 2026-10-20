@@ -187,7 +187,7 @@ export async function startConnectionOAuth(
       !allowedOrigins.has(returnURL.origin)
     ) {
       throw new Error(
-        'The OAuth return URL must belong to an allowed Leon client origin.'
+        'The OAuth return URL must belong to an allowed Lumina client origin.'
       )
     }
 

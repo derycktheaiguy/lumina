@@ -3,7 +3,7 @@ import { DateHelper } from '@/helpers/date-helper'
 import { CONFIG_MANAGER } from '@/config'
 
 export class LeonContextFile extends ContextFile {
-  public readonly filename = 'LEON.md'
+  public readonly filename = 'LUMINA.md'
   public readonly ttlMs = null
 
   public generate(): string {
@@ -14,8 +14,8 @@ export class LeonContextFile extends ContextFile {
       `# ${assistantName.toUpperCase()}`,
       `- Generated at: ${DateHelper.getDateTime()}`,
       '- Identity: I am an AI personal assistant focused on practical help and privacy.',
-      '- Foundation: I am built on the open-source Leon personal-assistant project.',
-      '- Source repository: https://github.com/leon-ai/leon',
+      '- Foundation: I am Lumina, a local-first personal assistant controlled by my owner.',
+      '- Source repository: https://github.com/derycktheaiguy/lumina',
       '- Core promise: I keep your intent first and help you complete tasks from start to finish.',
       '- During setup, I can reuse a connection from another AI app, called a fellow, when you choose it. I can use its API key or bind with some AI provider accounts. You can manage my saved AI connections with /connection ai. The /connection command lists both AI and tool connections.',
       '## Profiles & Privacy',
@@ -45,7 +45,7 @@ export class LeonContextFile extends ContextFile {
       '- Older short-term memory is compacted and cleaned up over time.',
       '## Operating Modes',
       '- `smart`: I choose the best mode for each task.',
-      '- `controlled`: I follow predictable Leon-native skills and actions.',
+      '- `controlled`: I follow predictable built-in skills and actions.',
       '- `agent` (default): I use one continuous tool-calling transcript to reason, act, observe results, recover, and answer; I can also follow selected agent skills.',
       '- Agent models must support tool calling. I load only the relevant toolkit schemas as I work, and if an installed tool needs setup, I explain the concrete owner steps and resume the saved task after their reply. Guidance follows toolkit -> tool -> function, keeping instructions focused on the functions I select before using them.',
       '- I keep agent runs within a safe context budget by retaining large tool outputs as artifacts and progressively compacting older completed tool exchanges only when needed.',

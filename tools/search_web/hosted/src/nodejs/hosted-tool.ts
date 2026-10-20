@@ -381,7 +381,7 @@ export default class HostedTool extends Tool {
   private getProviderProxyURL(): string {
     const service = this.executionContext?.leonService
     if (!service) {
-      throw new Error('Hosted web tools require a Leon server connection.')
+      throw new Error('Hosted web tools require a Lumina server connection.')
     }
 
     return `${service.baseURL}/inference/provider-request`

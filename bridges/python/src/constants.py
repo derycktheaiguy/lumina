@@ -5,7 +5,7 @@ import os
 import version
 
 DEFAULT_LEON_PROFILE = "just-me"
-LEON_HOME_DIRNAME = ".leon"
+LUMINA_HOME_DIRNAME = ".lumina"
 
 
 argv = sys.argv[1:]
@@ -28,8 +28,9 @@ CODEBASE_PATH = os.path.abspath(
     os.getenv("LEON_CODEBASE_PATH", "").strip() or os.getcwd()
 )
 LEON_HOME_PATH = os.path.abspath(
-    os.getenv("LEON_HOME", "").strip()
-    or os.path.join(os.path.expanduser("~"), LEON_HOME_DIRNAME)
+    os.getenv("LUMINA_HOME", "").strip()
+    or os.getenv("LEON_HOME", "").strip()
+    or os.path.join(os.path.expanduser("~"), LUMINA_HOME_DIRNAME)
 )
 LEON_PROFILE_NAME = os.getenv("LEON_PROFILE", "").strip() or DEFAULT_LEON_PROFILE
 LEON_PROFILES_PATH = os.path.join(LEON_HOME_PATH, "profiles")

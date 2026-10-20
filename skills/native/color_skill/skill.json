@@ -4,7 +4,7 @@
   "icon_name": "palette-line",
   "bridge": "python",
   "version": "1.0.0",
-  "description": "Leon tells about colors.",
+  "description": "The assistant tells you about colors.",
   "author": {
     "name": "Louis Grenard",
     "email": "louis@getleon.ai",
@@ -13,15 +13,15 @@
   "actions": {
     "tell_favorite_color": {
       "type": "dialog",
-      "description": "Leon tells about his favorite color."
+      "description": "The assistant tells you about its favorite color."
     },
     "tell_why": {
       "type": "dialog",
-      "description": "Leon tells why he likes his favorite color."
+      "description": "The assistant explains why it likes its favorite color."
     },
     "tell_hexadecimal_color": {
       "type": "logic",
-      "description": "Leon tells the hexadecimal code of a color.",
+      "description": "The assistant tells you the hexadecimal code of a color.",
       "parameters": {
         "color_name": {
           "type": "string",

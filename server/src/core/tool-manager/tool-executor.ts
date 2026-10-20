@@ -452,7 +452,7 @@ export default class ToolExecutor {
     if (satelliteDeviceId && declaredConnections.length > 0) {
       return this.buildResult({
         status: 'not_available',
-        message: 'Tools using profile connections must run on the Leon server.',
+        message: 'Tools using profile connections must run on the Lumina server.',
         input: input.toolInput ?? null,
         resolvedTool,
         functionName: functionName ?? null,

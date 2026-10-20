@@ -12,7 +12,7 @@ const AUTO_MOOD_VALUE = 'auto'
 
 export class MoodCommand extends BuiltInCommand {
   protected override description =
-    'Display or change Leon mood behavior.'
+    'Display or change Lumina mood behavior.'
   protected override icon_name = 'ri-emotion-line'
   protected override supported_usages = ['/mood', '/mood <auto|default|tired|cocky|sad|angry>']
   protected override help_usage = '/mood <auto|default|tired|cocky|sad|angry>'
@@ -36,8 +36,8 @@ export class MoodCommand extends BuiltInCommand {
         name: moodValue,
         description:
           moodValue === AUTO_MOOD_VALUE
-            ? 'Keep Leon mood on automatic behavior.'
-            : `Force Leon mood to "${moodValue}".`,
+            ? 'Keep Lumina mood on automatic behavior.'
+            : `Force Lumina mood to "${moodValue}".`,
         usage: `/mood ${moodValue}`,
         supported_usages: this.getSupportedUsages(),
         value: `/mood ${moodValue}`
@@ -54,7 +54,7 @@ export class MoodCommand extends BuiltInCommand {
       return {
         status: 'completed',
         result: createListResult({
-          title: 'Leon Mood',
+          title: 'Lumina Mood',
           tone: 'info',
           items: [
             {
@@ -107,14 +107,14 @@ export class MoodCommand extends BuiltInCommand {
     return {
       status: 'completed',
       result: createListResult({
-        title: 'Leon Mood Updated',
+        title: 'Lumina Mood Updated',
         tone: 'success',
         items: [
           {
             label:
               nextConfiguredMood === AUTO_MOOD_VALUE
-                ? `Leon mood is now automatic. Current mood: "${moodState.getCurrentMood()}".`
-                : `Leon mood is now forced to "${moodState.getCurrentMood()}".`,
+                ? `Lumina mood is now automatic. Current mood: "${moodState.getCurrentMood()}".`
+                : `Lumina mood is now forced to "${moodState.getCurrentMood()}".`,
             tone: 'success'
           }
         ]

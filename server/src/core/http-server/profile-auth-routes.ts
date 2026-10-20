@@ -38,7 +38,7 @@ function rejectProfileAuthentication(reply: FastifyReply): void {
     success: false,
     status: 401,
     code: 'profile_unauthorized',
-    message: 'Leon profile token is missing or invalid.'
+    message: 'Lumina profile token is missing or invalid.'
   })
 }
 

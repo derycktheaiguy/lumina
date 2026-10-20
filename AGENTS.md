@@ -1,6 +1,6 @@
-# Working on Leon AI
+# Working on Lumina
 
-Read [ARCHITECTURE.md](core/context/ARCHITECTURE.md) for runtime boundaries and [LEON.md](core/context/LEON.md) for intended behavior. Verify the relevant source before changing a subsystem; these context files are generated summaries.
+Read [ARCHITECTURE.md](core/context/ARCHITECTURE.md) for runtime boundaries and [LUMINA.md](core/context/LUMINA.md) for intended behavior. Verify the relevant source before changing a subsystem; these context files are generated summaries.
 
 ## Workflow
 
@@ -44,16 +44,16 @@ Read [ARCHITECTURE.md](core/context/ARCHITECTURE.md) for runtime boundaries and 
 ## Skills
 
 - Native skills: `skills/native/<skill>/`, with `skill.json`, `locales/`, and action entry points in `src/actions/`. Follow the selected bridge's SDK conventions. Put reusable code in `src/lib/`, widgets in `src/widgets/`, and use SDK settings/memory APIs and declared tools. Examples: `timer_skill` (Node.js), `random_number_skill` (Python).
-- Agent skills: `skills/agent/<skill>/SKILL.md`, with discovery frontmatter and concise workflow instructions; optional supporting scripts live in `scripts/`. They guide Leon's existing agent loop and tool calls. Do not build a second agent loop or native action manifest.
+- Agent skills: `skills/agent/<skill>/SKILL.md`, with discovery frontmatter and concise workflow instructions; optional supporting scripts live in `scripts/`. They guide Lumina's existing agent loop and tool calls. Do not build a second agent loop or native action manifest.
 
 ## Context files
 
 - Maintain generated context through `server/src/core/context-manager/context-files/`. Update the relevant generator and regenerate through the context manager; do not maintain a separate hand-edited generated copy.
-- Keep `LEON.md` and `ARCHITECTURE.md` limited to major behavioral/architectural facts. Tool usage details belong in tool guidance; task workflows belong in skills.
+- Keep `LUMINA.md` and `ARCHITECTURE.md` limited to major behavioral/architectural facts. Tool usage details belong in tool guidance; task workflows belong in skills.
 
 ## Comments, documentation and tests
 
-- Explain Leon's lasting requirements: what behavior is needed, why the code or configuration exists, and how it serves Leon. Write for a contributor who has never seen the task, conversation, bug report or PR.
+- Explain Lumina's lasting requirements: what behavior is needed, why the code or configuration exists, and how it serves Lumina. Write for a contributor who has never seen the task, conversation, bug report or PR.
 - Do not use comments, documentation or tests as a record of the current change. Avoid upgrade narratives, incidental version details, temporary debugging context, and explanations centered on the specific incident that prompted the work. Keep change history in commit messages, PR descriptions or dedicated migration notes.
 - Tests must express a lasting, observable contract through their names, fixtures and assertions. A bug can reveal a missing contract, but reproducing an incident alone is not a reason to add or keep a test. Preserve distinct contracts; remove redundant or obsolete cases.
 - Before adding or editing any comment, documentation or test, check: would this still explain a necessary behavior to someone who knows nothing about the introducing change? If not, rewrite it around the general requirement or omit it.

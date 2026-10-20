@@ -66,7 +66,7 @@ export const getInfo: FastifyPluginAsync<APIOptions> = async (
         assistant: profileConfig.assistant,
         appearance: profileConfig.appearance,
         after_speech: profileConfig.after_speech_enabled,
-        telemetry: profileConfig.telemetry_enabled,
+        telemetry: false,
         timeZone: DateHelper.getTimeZone(),
         gpu: gpuDeviceNames[0],
         graphicsComputeAPI,

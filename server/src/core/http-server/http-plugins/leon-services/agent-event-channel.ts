@@ -99,7 +99,7 @@ export async function subscribeAgentEvents(
 ): Promise<() => void> {
   const profileName = input.profile_id?.trim() || getActiveProfileName()
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
   await runWithProfileContext({ profileName }, ensureActiveProfileRuntime)
   const channel = getAgentEventChannel(profileName)

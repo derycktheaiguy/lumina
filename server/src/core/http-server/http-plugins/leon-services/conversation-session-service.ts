@@ -18,7 +18,7 @@ import { normalizeConversationSession } from './normalizers'
 function resolveProfileName(profileId?: string): string {
   const profileName = profileId?.trim() || getActiveProfileName()
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
 
   return profileName

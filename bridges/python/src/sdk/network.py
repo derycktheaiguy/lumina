@@ -62,7 +62,7 @@ class Network:
 
             request_kwargs: Dict[str, Any] = {
                 'headers': {
-                    'User-Agent': f"Leon Personal Assistant {LEON_VERSION} - Python Bridge {PYTHON_BRIDGE_VERSION}",
+                    'User-Agent': f"Lumina Personal Assistant {LEON_VERSION} - Python Bridge {PYTHON_BRIDGE_VERSION}",
                     **headers
                 }
             }

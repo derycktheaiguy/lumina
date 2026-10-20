@@ -1179,7 +1179,7 @@ export function getLLMModelDefaultReasoning(
     return {
       effort: 'medium',
       source: LLMDefaultReasoningSource.Fallback,
-      label: 'medium (Leon fallback)'
+      label: 'medium (compatibility fallback)'
     }
   }
   return {

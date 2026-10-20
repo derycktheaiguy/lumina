@@ -46,7 +46,7 @@ async function runLeonStartCommand() {
       }
 
       if ((code ?? 0) !== 0) {
-        reject(new Error(`Leon exited with code ${code ?? 0}`))
+        reject(new Error(`Lumina exited with code ${code ?? 0}`))
         return
       }
 

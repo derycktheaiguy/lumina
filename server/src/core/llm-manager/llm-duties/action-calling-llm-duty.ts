@@ -66,11 +66,11 @@ interface ActionCallingSkillConfig {
 
 export class ActionCallingLLMDuty extends LLMDuty {
   private static instance: ActionCallingLLMDuty
-  protected readonly systemPrompt: LLMDutyParams['systemPrompt'] = `You are a function-calling AI that translates user requests into Leon action calls.
+  protected readonly systemPrompt: LLMDutyParams['systemPrompt'] = `You are a function-calling AI that translates user requests into Lumina action calls.
 
 You may resolve required parameters from two sources only:
 1. The current user query.
-2. The provided workflow context from the same active Leon skill workflow.
+2. The provided workflow context from the same active Lumina skill workflow.
 
 Rules:
 1. Only use values that are directly grounded in the query or the provided workflow context.

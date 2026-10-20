@@ -4,7 +4,7 @@
   "icon_name": "hashtag",
   "bridge": "python",
   "version": "1.0.0",
-  "description": "Leon gives a random number.",
+  "description": "The assistant gives a random number.",
   "author": {
     "name": "Louis Grenard",
     "email": "louis@getleon.ai",

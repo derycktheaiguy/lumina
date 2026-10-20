@@ -209,7 +209,7 @@ describe('inference usage', () => {
     expect(session).not.toContain('xiaomi')
     const lifetime = await command('')
 
-    expect(lifetime).toContain('Leon Usage — lifetime')
+    expect(lifetime).toContain('Lumina Usage — lifetime')
     expect(lifetime).toContain('5 requests')
     expect(lifetime).toContain('older-model')
   })

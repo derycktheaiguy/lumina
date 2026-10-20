@@ -28,7 +28,7 @@ export class HomeContextFile extends ContextFile {
     const serverSourcePath = path.join(codebasePath, 'server', 'src')
 
     return [
-      `> Workspace paths and runtime directories. Leon workspace rooted at ${codebasePath}. Key folders for skills, toolkits, models, logs and runtime temp are available.`,
+      `> Workspace paths and runtime directories. Lumina workspace rooted at ${codebasePath}. Key folders for skills, toolkits, models, logs and runtime temp are available.`,
       '# HOME',
       `- Generated at: ${DateHelper.getDateTime()}`,
       `- Codebase path: ${codebasePath}`,

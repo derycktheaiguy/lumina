@@ -5,7 +5,7 @@ from ..lib import hexa_colors
 
 
 def run(params: ActionParams, params_helper: ParamsHelper) -> None:
-    """Leon tells a hexadecimal color code"""
+    """The assistant tells a hexadecimal color code."""
 
     try:
         color_name = params_helper.get_action_argument('color_name')

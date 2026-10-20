@@ -4,7 +4,7 @@
   "icon_name": "cake-2-line",
   "bridge": "nodejs",
   "version": "1.0.0",
-  "description": "Leon tells his age.",
+  "description": "The assistant tells its age.",
   "author": {
     "name": "Théo LUDWIG",
     "email": "contact@theoludwig.fr",
@@ -13,7 +13,7 @@
   "actions": {
     "run": {
       "type": "logic",
-      "description": "Tell Leon's age and creation date."
+      "description": "Tell the assistant's age and creation date."
     }
   }
 }

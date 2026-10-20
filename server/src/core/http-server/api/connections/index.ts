@@ -196,7 +196,7 @@ export const connectionsPlugin: FastifyPluginAsync<APIOptions> = async (
         success: false,
         status: 400,
         code: 'oauth_callback_expired',
-        message: 'This authorization request expired. Start again from Leon.'
+        message: 'This authorization request expired. Start again from Lumina.'
       })
     }
   })

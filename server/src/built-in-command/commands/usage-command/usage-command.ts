@@ -286,7 +286,7 @@ export class UsageCommand extends BuiltInCommand {
     }
 
     const result = createListResult({
-      title: `Leon Usage — ${period === undefined ? 'lifetime' : period === UsagePeriod.Week ? 'last 7 days' : period}`,
+      title: `Lumina Usage — ${period === undefined ? 'lifetime' : period === UsagePeriod.Week ? 'last 7 days' : period}`,
       tone: 'info',
       header: `Profile: ${getActiveProfileName()} · Time zone: ${timeZone}`,
       items: [

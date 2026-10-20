@@ -4,7 +4,7 @@
   "icon_name": "user-smile-line",
   "bridge": "python",
   "version": "1.0.0",
-  "description": "Leon introduces himself and greets you.",
+  "description": "The assistant introduces itself and greets you.",
   "author": {
     "name": "Louis Grenard",
     "email": "louis@getleon.ai",
@@ -13,7 +13,7 @@
   "actions": {
     "introduce_leon": {
       "type": "logic",
-      "description": "Introduce Leon and greet the owner."
+      "description": "Introduce the assistant and greet the owner."
     }
   }
 }

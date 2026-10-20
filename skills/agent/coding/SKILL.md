@@ -1,6 +1,6 @@
 ---
 name: coding
-description: Investigate, implement and verify code changes directly in a repository using Leon's file, search and shell tools.
+description: Investigate, implement and verify code changes directly in a repository using Lumina's file, search and shell tools.
 metadata:
   author: "Louis Grenard <louis@getleon.ai>"
   version: "1.0.0"
@@ -8,7 +8,7 @@ metadata:
 
 # Coding
 
-Use Leon's existing agent loop and tools to complete coding tasks directly. Respect the owner's requested scope: analysis is not authorization to edit, commit, push or publish. Delegate only when the owner asks or has an applicable preference.
+Use Lumina's existing agent loop and tools to complete coding tasks directly. Respect the owner's requested scope: analysis is not authorization to edit, commit, push or publish. Delegate only when the owner asks or has an applicable preference.
 
 For requested delegation, use the owner's preferred available agent and interface. Pass the repository, task, applicable instructions and authorized scope. Inspect and verify the actual result; submitting a prompt is not completion. If delegation is unavailable, explain briefly and continue directly within the authorized scope.
 

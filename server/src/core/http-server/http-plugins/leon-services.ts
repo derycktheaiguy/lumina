@@ -77,7 +77,7 @@ export async function getConversationHistory(
   const profileName = input.profile_id?.trim() || getActiveProfileName()
 
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
 
   return runWithProfileContext({ profileName }, async () => {
@@ -136,7 +136,7 @@ export async function appendConversationMessage(
   const profileName = input.profile_id?.trim() || getActiveProfileName()
 
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
 
   return runWithProfileContext({ profileName }, async () => {
@@ -260,7 +260,7 @@ export function createHTTPPluginLeonServices(): HTTPPluginLeonServices {
       const profileName = profileId?.trim() || getActiveProfileName()
 
       if (!isValidProfileName(profileName)) {
-        throw new Error(`Invalid Leon profile name "${profileName}".`)
+        throw new Error(`Invalid Lumina profile name "${profileName}".`)
       }
 
       return runWithProfileContext({ profileName }, async () => {
@@ -279,7 +279,7 @@ export function createHTTPPluginLeonServices(): HTTPPluginLeonServices {
       const profileName = input.profile_id?.trim() || getActiveProfileName()
 
       if (!isValidProfileName(profileName)) {
-        throw new Error(`Invalid Leon profile name "${profileName}".`)
+        throw new Error(`Invalid Lumina profile name "${profileName}".`)
       }
 
       return runWithProfileContext({ profileName }, () => saveConnection(input))
@@ -290,7 +290,7 @@ export function createHTTPPluginLeonServices(): HTTPPluginLeonServices {
       const profileName = input.profile_id?.trim() || getActiveProfileName()
 
       if (!isValidProfileName(profileName)) {
-        throw new Error('Invalid Leon profile name.')
+        throw new Error('Invalid Lumina profile name.')
       }
 
       return startConnectionOAuth({
@@ -307,7 +307,7 @@ export function createHTTPPluginLeonServices(): HTTPPluginLeonServices {
       const profileName = profileId?.trim() || getActiveProfileName()
 
       if (!isValidProfileName(profileName)) {
-        throw new Error(`Invalid Leon profile name "${profileName}".`)
+        throw new Error(`Invalid Lumina profile name "${profileName}".`)
       }
 
       return runWithProfileContext({ profileName }, () =>

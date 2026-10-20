@@ -1,31 +1,31 @@
-> Routing and tool execution, client and profile runtimes, Satellite and computer use, agent loop, context, memory, and reliability. Leon-native skills are layered as Skills -> Actions -> Tools -> Functions (-> Binaries).
+> Routing and tool execution, client and profile runtimes, Satellite and computer use, agent loop, context, memory, and reliability. Built-in skills are layered as Skills -> Actions -> Tools -> Functions (-> Binaries).
 # ARCHITECTURE
 - Generated at: 2026-10-12T19:49:57+08:00
-- Leon-native layer model: `Skills -> Actions -> Tools -> Functions (-> Binaries)`.
-- Routing model: agent mode is the default and runs the continuous agent loop, optionally following selected agent skills; smart mode auto-selects the best path; controlled mode runs deterministic Leon-native skills/actions.
+- Built-in layer model: `Skills -> Actions -> Tools -> Functions (-> Binaries)`.
+- Routing model: agent mode is the default and runs the continuous agent loop, optionally following selected agent skills; smart mode auto-selects the best path; controlled mode runs deterministic built-in skills/actions.
 - Core runtime: `core/brain/brain.ts`, `llm-duties/react-llm-duty.ts`, `tool-manager/toolkit-registry.ts`, `tool-manager/tool-executor.ts`.
 ## Core Principles
-- Explicit tools over implicit behavior: Leon calls declared tools/functions instead of free-form shell logic whenever possible.
-- Progressive grounding: Leon prefers context and memory tools first, then shell only when no dedicated tool can satisfy the request.
-- Auditable steps: Leon keeps plan/execution traces, token usage logs, and tool observations so decisions remain inspectable.
+- Explicit tools over implicit behavior: Lumina calls declared tools/functions instead of free-form shell logic whenever possible.
+- Progressive grounding: Lumina prefers context and memory tools first, then shell only when no dedicated tool can satisfy the request.
+- Auditable steps: Lumina keeps plan/execution traces, token usage logs, and tool observations so decisions remain inspectable.
 - Tools own their dependencies, settings, connection declarations and device behavior. Core and bridge hosts manage execution, transport and authentication; shared SDK capabilities stay equivalent across Node.js and Python.
 ## Client Interfaces
-- Leon exposes a client-agnostic Socket.IO interface so built-in and custom clients can connect through the same live dialogue contract.
+- Lumina exposes a client-agnostic Socket.IO interface so built-in and custom clients can connect through the same live dialogue contract.
 - HTTP APIs remain request/response support surfaces; live profile-scoped utterances should use the Socket.IO client interface.
-- External HTTP plugins can extend Leon's HTTP contract without patching the core API for each integration.
+- External HTTP plugins can extend Lumina's HTTP contract without patching the core API for each integration.
 - Custom clients can read profile-owned extension JSON files through a generic redacted HTTP endpoint, covering skill memory, skill settings, and tool settings without exposing secrets.
 - The LLM layer supports media understanding and generation; generated files are conversation artifacts with authenticated downloads and inline media playback.
 - Setup discovers known AI fellows and can reuse their API keys or bind with some AI provider accounts. AI and tool connections share profile encryption with separate stores and setup handlers; /connection lists both, and /connection ai manages AI connections.
 ## Profile Runtimes
-- One Leon server can serve multiple profiles concurrently, with each request and agent turn bound to one profile for its full asynchronous lifetime.
+- One Lumina server can serve multiple profiles concurrently, with each request and agent turn bound to one profile for its full asynchronous lifetime.
 - Runtime services are created lazily per profile, while config, secrets, encrypted connections, sessions, memory, context, skills, tools, settings, and logs remain isolated in profile-owned paths.
-- A `<profile>:<token>` credential selects and authenticates the profile across Socket.IO clients, HTTP integrations, and Leon Satellite.
-## Leon Satellite
-- Leon Satellite is an optional process on a user device that connects its enabled and available profile tools to a remote Leon server.
+- A `<profile>:<token>` credential selects and authenticates the profile across Socket.IO clients, HTTP integrations, and Lumina Satellite.
+## Lumina Satellite
+- Lumina Satellite is an optional process on a user device that connects its enabled and available profile tools to a remote Lumina server.
 - Eligible tool calls are routed through Satellite and executed on that device; those tools become unavailable when Satellite disconnects.
-- Satellite provides generic transport only. Device-, application-, and company-specific behavior stays in tools and skills instead of Leon Core.
+- Satellite provides generic transport only. Device-, application-, and company-specific behavior stays in tools and skills instead of Lumina Core.
 ## Browser & Computer Use
-- The browser_use toolkit uses Browser Use CLI for direct browser inspection and actions in the configured browser session. Cua handles graphical application control locally or through Leon Satellite, retaining its session and cleaning up native resources through the worker host.
+- The browser_use toolkit uses Browser Use CLI for direct browser inspection and actions in the configured browser session. Cua handles graphical application control locally or through Lumina Satellite, retaining its session and cleaning up native resources through the worker host.
 - Computer use respects owner app preferences and permissions, adapts to platform capabilities, and uses observed results to verify actions and recover from ineffective attempts.
 ## Agent Loop
 - One continuous provider tool-calling transcript carries the owner request, assistant tool calls, matching tool results, recovery decisions, and final answer.
@@ -44,15 +44,15 @@
 - Each profile can configure the total agent iteration budget. Reaching the limit preserves progress and reports incomplete work without requesting renewed approval.
 - Completion review checks task evidence and plan progress before accepting a final answer; unfinished work continues when possible.
 - Model failures use bounded recovery before reporting an unresolved blocker.
-- Leon has a living personality and a changing mood that influence its tone and behavior.
+- Lumina has a living personality and a changing mood that influence its tone and behavior.
 - A bounded private self-model/diary is updated after turns, promotes repeated habits into stable behavioral principles, and injects only a compact snapshot into the first agent request.
 - A periodic pulse manager can generate autonomous agent matters from memory, context deltas, and the private self-model, persist them to `PULSE.md`, execute at most one matter per tick, and suppress repeated matters after owner declines.
 - Pulse work uses the owning conversation's ordinary agent turn, transcript, tool execution and answer lifecycle. Owner messages interrupt stale work to redirect or cancel the task; cancellation ends execution without completion review or automatic continuation.
 ## Context Intelligence
-- Leon maintains runtime context files (system, activity, browser, network, workspace, habits, inventory, media, architecture, identity).
-- Leon uses `structured_knowledge.context.listContextFiles/searchContext/readContextFile` to discover and read relevant context data.
-- Leon uses `structured_knowledge.sessions.searchSessions` to search raw prior turns by concrete concepts and inspect nearby messages without replaying the full archive.
-- Context-first policy: for runtime/environment questions (VPN, system state, apps, browsing), Leon inspects context before memory/shell.
+- Lumina maintains runtime context files (system, activity, browser, network, workspace, habits, inventory, media, architecture, identity).
+- Lumina uses `structured_knowledge.context.listContextFiles/searchContext/readContextFile` to discover and read relevant context data.
+- Lumina uses `structured_knowledge.sessions.searchSessions` to search raw prior turns by concrete concepts and inspect nearby messages without replaying the full archive.
+- Context-first policy: for runtime/environment questions (VPN, system state, apps, browsing), Lumina inspects context before memory/shell.
 - Persona environment context includes real-time weather snapshots that can influence mood state.
 ## Memory System
 - Memory is layered into persistent, daily, and discussion stores, with context files available as a separate grounding source.
@@ -65,4 +65,4 @@
 ## Reliability
 - Schema-guided tool calls and argument repair reduce malformed executions.
 - Duplicate-input guards and observation-driven recovery reduce repeated bad calls while preserving successful progress.
-- Leon prefers dedicated tools over shell commands to keep behavior stable and auditable.
+- Lumina prefers dedicated tools over shell commands to keep behavior stable and auditable.

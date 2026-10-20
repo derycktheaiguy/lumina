@@ -64,7 +64,7 @@ function requestProfileToken(serverUrl) {
 }
 
 /**
- * Ensure the browser has a profile cookie before initializing the Leon app.
+ * Ensure the browser has a profile cookie before initializing the Lumina app.
  */
 export async function ensureProfileAuthentication(serverUrl) {
   axios.defaults.withCredentials = true

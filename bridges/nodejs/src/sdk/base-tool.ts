@@ -204,7 +204,7 @@ export abstract class Tool {
     const service = this.executionContext?.leonService
 
     if (!service) {
-      throw new Error('This operation requires a Leon server connection.')
+      throw new Error('This operation requires a Lumina server connection.')
     }
 
     const response = await fetch(`${service.baseURL}${endpoint}`, {

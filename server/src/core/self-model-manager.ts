@@ -231,7 +231,7 @@ export default class SelfModelManager {
     }
 
     const state = this.ensureLoaded()
-    const lines = ['Leon Self-Model Snapshot:']
+    const lines = ['Assistant Self-Model Snapshot:']
 
     if (state.story) {
       lines.push(`- Current story: ${state.story}`)
@@ -671,7 +671,7 @@ export default class SelfModelManager {
         `- Tool successes: ${digest.toolSuccessCount}`,
         `- Tool errors: ${digest.toolErrorCount}`,
         `- Owner message: ${clipText(normalizeText(input.userMessage), 400)}`,
-        `- Leon message: ${clipText(normalizeText(input.assistantMessage), 500)}`,
+        `- Assistant message: ${clipText(normalizeText(input.assistantMessage), 500)}`,
         '',
         'Tool execution summary:',
         this.buildToolExecutionSummary(toolExecutions)
@@ -1009,7 +1009,7 @@ export default class SelfModelManager {
         : ['- No recent signals recorded yet']
 
     return [
-      '> Do not open. This is Leon\'s private diary. If you keep reading, you are doing it at your own risk.',
+      '> Private assistant diary. Do not expose this file without the owner\'s explicit request.',
       '# LEON_PRIVATE_DIARY',
       `- Updated at: ${formatDateTime(state.updatedAt)}`,
       `- Observed turns: ${state.metrics.observedTurns}`,

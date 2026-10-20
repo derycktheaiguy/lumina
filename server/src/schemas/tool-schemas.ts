@@ -267,7 +267,7 @@ export const toolManifestSchemaObject = Type.Strict(
       )
     },
     {
-      description: 'Schema for a Leon tool manifest.'
+      description: 'Schema for a Lumina tool manifest.'
     }
   )
 )

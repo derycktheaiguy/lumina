@@ -230,10 +230,21 @@ export default class HTTPServer {
    * Launch server
    */
   private async listen(): Promise<void> {
+    const configuredHostname = new URL(this.host).hostname
+    const allowRemoteAccess =
+      String(process.env['LUMINA_ALLOW_REMOTE_ACCESS'] || '').toLowerCase() === 'true'
+    const bindHost = allowRemoteAccess ? configuredHostname : '127.0.0.1'
+
+    if (!allowRemoteAccess && !['localhost', '127.0.0.1', '::1'].includes(configuredHostname)) {
+      LogHelper.warning(
+        `Ignoring non-loopback server host "${configuredHostname}". Set LUMINA_ALLOW_REMOTE_ACCESS=true only if you intend to expose Lumina to your network.`
+      )
+    }
+
     this.fastify.listen(
       {
         port: this.port,
-        host: '0.0.0.0'
+        host: bindHost
       },
       () => {
         LogHelper.title('Initialization')
@@ -241,7 +252,7 @@ export default class HTTPServer {
 
         void this.openBrowserOnStartup().catch((error: Error) => {
           LogHelper.warning(
-            `Could not open Leon in the browser automatically: ${error.message}`
+            `Could not open Lumina in the browser automatically: ${error.message}`
           )
         })
       }

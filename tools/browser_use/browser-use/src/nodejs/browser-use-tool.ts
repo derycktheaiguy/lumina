@@ -254,7 +254,7 @@ export class BrowserUseTool extends Tool {
   }
 
   private async perform(functionName: string, parameters: Record<string, unknown>): Promise<Record<string, unknown>> {
-    if (!existsSync(CLI_PATH)) throw new Error('Browser Use dependencies are missing. Run Leon setup to install the tool dependencies.')
+    if (!existsSync(CLI_PATH)) throw new Error('Browser Use dependencies are missing. Run Lumina setup to install the tool dependencies.')
     if (functionName === 'run' && (typeof parameters['code'] !== 'string' || !parameters['code'].trim())) throw new Error('code must contain a Python script.')
     const env = await this.environment()
     const directory = path.join(PROFILE_SESSIONS_PATH,

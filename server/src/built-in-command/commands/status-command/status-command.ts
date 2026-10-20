@@ -76,7 +76,7 @@ function getShortCommitHash(): string {
 
 export class StatusCommand extends BuiltInCommand {
   protected override description =
-    'Display Leon runtime information, versions, and active routing details.'
+    'Display Lumina runtime information, versions, and active routing details.'
   protected override icon_name = 'ri-pulse-line'
   protected override supported_usages = ['/status']
 
@@ -124,11 +124,11 @@ export class StatusCommand extends BuiltInCommand {
           : 'unknown'
       },
       {
-        label: 'Leon version',
+        label: 'Lumina version',
         value: `${LEON_VERSION || 'unknown'} (${getShortCommitHash()})`
       },
       {
-        label: 'Leon home path',
+        label: 'Lumina home path',
         value: LEON_HOME_PATH
       },
       {
@@ -226,7 +226,7 @@ export class StatusCommand extends BuiltInCommand {
     return {
       status: 'completed',
       result: createListResult({
-        title: 'Leon Status',
+        title: 'Lumina Status',
         tone: 'info',
         items
       })

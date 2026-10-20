@@ -8,7 +8,7 @@ from ..widgets.number_widget import NumberWidget, NumberWidgetParams
 
 
 def run(params: ActionParams) -> None:
-    """Leon gives a random number"""
+    """The assistant gives a random number."""
 
     random_number = randint(0, 100)
 

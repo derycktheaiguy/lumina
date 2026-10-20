@@ -953,7 +953,7 @@ const withTimeout = async (url) => {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Leon/1.0 (+https://getleon.ai)'
+        'User-Agent': 'Lumina/1.0 (+https://github.com/derycktheaiguy/lumina)'
       }
     })
     if (!response.ok) {

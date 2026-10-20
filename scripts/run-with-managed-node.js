@@ -3,7 +3,7 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 
-const DEFAULT_LEON_HOME_DIRNAME = '.leon'
+const DEFAULT_LUMINA_HOME_DIRNAME = '.lumina'
 // Must match server/src/core/server-lifecycle.ts.
 const LEON_RESTART_EXIT_CODE = 77
 
@@ -12,11 +12,13 @@ const LEON_RESTART_EXIT_CODE = 77
  * tsx/path aliases are available.
  */
 function resolveLeonHomePath() {
+  const configuredLuminaHome = String(process.env['LUMINA_HOME'] || '').trim()
   const configuredLeonHome = String(process.env['LEON_HOME'] || '').trim()
+  const configuredHome = configuredLuminaHome || configuredLeonHome
 
-  return configuredLeonHome
-    ? path.resolve(configuredLeonHome)
-    : path.join(os.homedir(), DEFAULT_LEON_HOME_DIRNAME)
+  return configuredHome
+    ? path.resolve(configuredHome)
+    : path.join(os.homedir(), DEFAULT_LUMINA_HOME_DIRNAME)
 }
 
 const leonHomePath = resolveLeonHomePath()

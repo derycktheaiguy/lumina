@@ -24,7 +24,7 @@ describe('Anthropic Claude Code adapter', () => {
         expect(options.env.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined()
         expect(options.extendEnv).toBe(false)
         const file = args[args.indexOf('--system-prompt-file') + 1]
-        expect(await fs.readFile(file, 'utf8')).toContain('Leon executes the tools')
+        expect(await fs.readFile(file, 'utf8')).toContain('Lumina executes the tools')
         expect(JSON.parse(options.input).message.content[0].text).toContain('Read my note.')
 
         return { exitCode: 0 }

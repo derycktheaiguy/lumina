@@ -13,12 +13,14 @@ def resolve_leon_codebase_path():
 
 
 def resolve_leon_home():
+    configured_lumina_home = os.getenv('LUMINA_HOME', '').strip()
     configured_leon_home = os.getenv('LEON_HOME', '').strip()
+    configured_home = configured_lumina_home or configured_leon_home
 
-    if configured_leon_home:
-        return os.path.abspath(configured_leon_home)
+    if configured_home:
+        return os.path.abspath(configured_home)
 
-    return os.path.join(os.path.expanduser('~'), '.leon')
+    return os.path.join(os.path.expanduser('~'), '.lumina')
 
 
 EXECUTABLE_DIR_PATH = os.path.dirname(sys.executable) if IS_RAN_FROM_BINARY else '.'

@@ -268,7 +268,7 @@ export default class Client {
         client: {
           id: this.client,
           type: 'web_app',
-          name: 'Leon Web App'
+          name: 'Lumina Web App'
         },
         sessionId: this.activeSessionId,
         capabilities: {
@@ -311,7 +311,7 @@ export default class Client {
         this.voiceEnergy.status = 'listening'
       }*/
 
-      // Leon has finished to answer
+      // Lumina has finished answering
       this._isLeonGeneratingAnswer = false
 
       if (data && Array.isArray(data.artifacts) && data.artifacts.length) {
@@ -635,7 +635,7 @@ export default class Client {
     })
 
     /**
-     * When Leon got interrupted by the owner voice
+     * When Lumina is interrupted by the owner's voice
      * while he is speaking
      */
     this.socket.on('tts-interruption', async () => {
@@ -698,7 +698,7 @@ export default class Client {
     })
 
     this.socket.on(LEON_EVENTS.error, (data) => {
-      console.error('Leon client interface error:', data)
+      console.error('Lumina client interface error:', data)
     })
 
     if (this.history !== null) {

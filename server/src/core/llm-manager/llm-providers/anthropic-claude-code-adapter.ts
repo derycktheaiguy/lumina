@@ -29,7 +29,7 @@ import {
 const CLI_MAX_BUFFER = 16_777_216
 const CLI_MAX_TURNS = '3'
 const LEON_MODEL_INSTRUCTIONS =
-  'You provide one model response for Leon. Leon executes the tools. Return the requested structured response; do not execute tools yourself.'
+  'You provide one model response for Lumina. Lumina executes the tools. Return the requested structured response; do not execute tools yourself.'
 const STREAM_OUTPUT_INSTRUCTIONS =
   'Return only one JSON object matching this schema, without markdown or other text. Put the answer in text before tool_calls. Do not execute tools.'
 

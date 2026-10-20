@@ -44,15 +44,14 @@
             "For development-mode access, the application owner needs Spotify Premium. Add each test account under Users Management; Spotify currently allows up to five users."
           ],
           "values": {
-            "App name": "Leon AI",
-            "App description": "Connect my Spotify account to my Leon AI personal assistant.",
-            "Website": "https://getleon.ai"
+            "App name": "Lumina",
+            "App description": "Connect my Spotify account to my Lumina personal assistant."
           }
         }
       }
     }
   },
-  "progressive_guidance": "Connect Spotify using the connection widget. Playback requires Spotify Premium and an available Spotify Connect player; audio plays on that device. For a named device or this computer, listDevices and use an observed device ID; never assume the Leon server is the listening device. Ask which device if ambiguous. For ordinary playback, omit deviceId to use the active player. Search once and use returned track URIs or album/artist/playlist context URIs; preserve Spotify links and attribution. Do not supply both uris and contextUri. If no player is available, ask the owner to open Spotify on the intended device and start a track, then listDevices again. Respect is_restricted and supports_volume on device results. An accepted playback command can take time to apply; inspect getPlaybackState when verification is needed. This tool does not collect listening history for long-term context.",
+  "progressive_guidance": "Connect Spotify using the connection widget. Playback requires Spotify Premium and an available Spotify Connect player; audio plays on that device. For a named device or this computer, listDevices and use an observed device ID; never assume the Lumina server is the listening device. Ask which device if ambiguous. For ordinary playback, omit deviceId to use the active player. Search once and use returned track URIs or album/artist/playlist context URIs; preserve Spotify links and attribution. Do not supply both uris and contextUri. If no player is available, ask the owner to open Spotify on the intended device and start a track, then listDevices again. Respect is_restricted and supports_volume on device results. An accepted playback command can take time to apply; inspect getPlaybackState when verification is needed. This tool does not collect listening history for long-term context.",
   "functions": {
     "getProfile": {
       "description": "Get the connected Spotify account profile.",

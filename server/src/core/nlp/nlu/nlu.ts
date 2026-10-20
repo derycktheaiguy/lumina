@@ -700,7 +700,7 @@ export default class NLU {
       input: {
         slotName: 'workflow_not_found_choice',
         slotDescription:
-          'Return exactly one of these values: "fallback_to_agent" if the owner wants Leon to handle the original request via agent mode, "write_skill_code" if the owner wants Leon to write the code for a new skill, or "cancel" if the owner does not want either option.',
+          'Return exactly one of these values: "fallback_to_agent" if the owner wants the assistant to handle the original request via agent mode, "write_skill_code" if the owner wants the assistant to write the code for a new skill, or "cancel" if the owner does not want either option.',
         slotType: 'string',
         latestUtterance: utterance,
         recentUtterances: this._nluProcessResult.context.utterances.slice(-4)

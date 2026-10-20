@@ -303,7 +303,7 @@ it('overrides only declared setup display values without mutating tool defaults'
     toolkit_id: 'test', tool_id: 'connection', name: 'Test',
     connection: { methods: { api_key: {
       settings: { access_token: null },
-      setup: { instructions: ['Connect your account.'], values: { 'App name': 'Leon AI' } }
+      setup: { instructions: ['Connect your account.'], values: { 'App name': 'Lumina' } }
     } } }
   }
   mocks.connectionRegistry.getConnectionTools.mockReturnValue([tool])
@@ -315,7 +315,7 @@ it('overrides only declared setup display values without mutating tool defaults'
   }))[0]!.methods[0]!
   expect(overridden.setup?.values).toEqual({ 'App name': 'Example Assistant' })
   expect(overridden.settings).toEqual({ access_token: null })
-  expect((await getConnectionCatalog())[0]!.methods[0]!.setup?.values).toEqual({ 'App name': 'Leon AI' })
+  expect((await getConnectionCatalog())[0]!.methods[0]!.setup?.values).toEqual({ 'App name': 'Lumina' })
 })
 
 describe('HTTP plugin Leon services', () => {

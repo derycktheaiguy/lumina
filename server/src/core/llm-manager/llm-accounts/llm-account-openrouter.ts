@@ -18,7 +18,7 @@ const AUTH_TIMEOUT_MS = 600_000
 const REQUEST_TIMEOUT_MS = 30_000
 
 /**
- * Authorize Leon with OpenRouter PKCE. OpenRouter returns a dedicated API key,
+ * Authorize Lumina with OpenRouter PKCE. OpenRouter returns a dedicated API key,
  * which stays encrypted in the selected profile rather than the global .env.
  */
 export async function startOpenRouterSignIn(
@@ -67,7 +67,7 @@ export async function startOpenRouterSignIn(
     consumed = true
     const code = callback.searchParams.get('code')
     if (!code || callback.searchParams.has('error')) {
-      response.writeHead(400).end('Sign-in was not completed. Return to Leon AI to try again.')
+      response.writeHead(400).end('Sign-in was not completed. Return to Lumina to try again.')
       cancel()
       return
     }
@@ -75,7 +75,7 @@ export async function startOpenRouterSignIn(
     clearTimeout(timer)
     server.close()
     response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' })
-      .end('I received your sign-in. You can return to Leon AI now.')
+      .end('I received your sign-in. You can return to Lumina now.')
 
     void runWithProfileContext({ profileName }, async () => {
       const exchange = await fetch(`${PROVIDER_CONFIG.baseURL}/auth/keys`, {
@@ -140,7 +140,7 @@ export async function startOpenRouterSignIn(
   const url = new URL(AUTHORIZE_URL)
   url.searchParams.set('callback_url', `http://127.0.0.1:${address.port}${CALLBACK_PATH}`)
   url.searchParams.set('state', state)
-  url.searchParams.set('key_label', 'Leon AI')
+  url.searchParams.set('key_label', 'Lumina')
   url.searchParams.set('code_challenge_method', 'S256')
   url.searchParams.set(
     'code_challenge',

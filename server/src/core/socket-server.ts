@@ -30,7 +30,6 @@ import {
 import { publishAgentEvent } from '@/core/http-server/http-plugins/leon-services/agent-event-channel'
 import { LogHelper } from '@/helpers/log-helper'
 import { LangHelper } from '@/helpers/lang-helper'
-import { Telemetry } from '@/telemetry'
 import { LLMProviders } from '@/core/llm-manager/types'
 import { StringHelper } from '@/helpers/string-helper'
 import { CONFIG_STATE } from '@/core/config-states/config-state'
@@ -873,12 +872,12 @@ export default class SocketServer {
         async () => {
           LogHelper.time('Utterance processed in')
 
-          // Always interrupt Leon's voice on answer
+          // Always interrupt the assistant's voice on answer
           BRAIN.setIsTalkingWithVoice(false, { shouldInterrupt: true })
 
           BRAIN.isMuted = false
           const prepared = await prepareOwnerAttachments(utterance, utteranceData.attachments, sessionId)
-          const processedData = await NLU.process(prepared.query, {
+          await NLU.process(prepared.query, {
             ownerMessageId,
             files: prepared.files,
             hasAttachments: Boolean(utteranceData.attachments?.length),
@@ -901,10 +900,6 @@ export default class SocketServer {
                 }
               : {})
           })
-
-          if (processedData) {
-            void Telemetry.utterance(processedData)
-          }
 
           LogHelper.title('Execution Time')
           LogHelper.timeEnd('Utterance processed in')
@@ -1120,7 +1115,7 @@ export default class SocketServer {
           if (!profileName) {
             this.emitLeonClientError(socket, {
               code: LEON_CLIENT_INTERFACE_UNAUTHORIZED_ERROR,
-              message: 'Unauthorized Leon client interface connection.'
+              message: 'Unauthorized Lumina client interface connection.'
             })
             socket.disconnect(true)
             return
@@ -1132,7 +1127,7 @@ export default class SocketServer {
           ) {
             this.emitLeonClientError(socket, {
               code: LEON_CLIENT_INTERFACE_UNSUPPORTED_PROTOCOL_ERROR,
-              message: `Unsupported Leon client protocol version: ${data.protocolVersion}`
+              message: `Unsupported Lumina client protocol version: ${data.protocolVersion}`
             })
             return
           }

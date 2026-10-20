@@ -38,7 +38,7 @@ export async function runAgent(
   input.signal?.throwIfAborted()
   const profileName = input.profile_id?.trim() || getActiveProfileName()
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
 
   return runWithProfileContext({ profileName }, async () => {

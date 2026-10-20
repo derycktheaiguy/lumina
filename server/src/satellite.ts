@@ -36,7 +36,7 @@ import { SATELLITE_CONTEXT_REFRESH_MS } from '@/core/satellite/satellite-context
 const REMOTE_URL_ARGUMENT = '--url'
 const PROFILE_TOKEN_ARGUMENT = '--token'
 const DEVICE_ID_ARGUMENT = '--device-id'
-const DEFAULT_SATELLITE_NAME = 'Leon Satellite'
+const DEFAULT_SATELLITE_NAME = 'Lumina Satellite'
 const activeInvocations = new Map<string, AbortController>()
 
 function buildSatelliteToolError(
@@ -88,7 +88,7 @@ async function startSatellite(): Promise<void> {
 
   if (!remoteURL) {
     throw new Error(
-      `A remote Leon URL is required through ${REMOTE_URL_ARGUMENT} or LEON_SATELLITE_REMOTE_URL.`
+      `A remote Lumina URL is required through ${REMOTE_URL_ARGUMENT} or LEON_SATELLITE_REMOTE_URL.`
     )
   }
   if (!credential) {
@@ -269,7 +269,7 @@ async function startSatellite(): Promise<void> {
   })
 }
 
-process.title = 'leon-satellite'
+process.title = 'lumina-satellite'
 
 let isShuttingDown = false
 

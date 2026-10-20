@@ -1,7 +1,7 @@
 ---
 name: live-tutorial
 description: Create an annotated MP4 tutorial from a workflow demonstrated in the owner's actual application. Use when asked for a tutorial video, not merely to watch an action live.
-compatibility: Leon runtime with managed Node.js, bundled ffmpeg-static, and an active profile and session.
+compatibility: Lumina runtime with managed Node.js, bundled ffmpeg-static, and an active profile and session.
 metadata:
   author: "Louis Grenard <louis@getleon.ai>"
   version: "1.2.9"
@@ -32,7 +32,7 @@ Use the live tool results for recording directories, screenshot paths, and curre
 "$NODE" "$LEON_CODEBASE_PATH/skills/agent/live-tutorial/scripts/render-tutorial.mjs" --manifest "/exact/path/to/tutorial.json"
 ```
 
-Leon supplies `NODE` and `LEON_CODEBASE_PATH`. Do not set a working directory or construct executable paths. No system Node, Python, or FFmpeg installation is needed.
+Lumina supplies `NODE` and `LEON_CODEBASE_PATH`. Do not set a working directory or construct executable paths. No system Node, Python, or FFmpeg installation is needed.
 
 On PowerShell, use `& $env:NODE "$env:LEON_CODEBASE_PATH/skills/agent/live-tutorial/scripts/render-tutorial.mjs" --manifest "/exact/path/to/tutorial.json"`.
 

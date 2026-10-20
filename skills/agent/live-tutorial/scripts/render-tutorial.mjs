@@ -201,7 +201,7 @@ async function main() {
   const profile = process.env.LEON_PROFILE
   if (!session || !profile || profile === '.' || profile === '..' ||
       path.posix.basename(profile) !== profile || path.win32.basename(profile) !== profile) {
-    throw new Error('Tutorial rendering requires an active Leon profile and session.')
+    throw new Error('Tutorial rendering requires an active Lumina profile and session.')
   }
   const chunks = []
   if (args[1] === '-') {
@@ -216,7 +216,7 @@ async function main() {
   const require = createRequire(packagePath)
   const binary = require('ffmpeg-static')
   if (!binary) throw new Error('Bundled ffmpeg-static is unavailable for this platform.')
-  const root = path.join(process.env.LEON_HOME || path.join(os.homedir(), '.leon'),
+  const root = path.join(process.env.LUMINA_HOME || process.env.LEON_HOME || path.join(os.homedir(), '.lumina'),
     'profiles', profile, 'sessions', encodeURIComponent(session), 'artifacts', 'computer-use')
   const result = await renderTutorial(binary, root, manifest.outputDir, manifest.steps)
   process.stdout.write(JSON.stringify({ success: true, ...result }) + '\n')

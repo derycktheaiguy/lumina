@@ -775,7 +775,7 @@ export default class PulseManager {
       recentConversation.length > 0
         ? recentConversation
             .map((log) => {
-              return `- ${log.who === 'owner' ? 'Owner' : 'Leon'}: ${clipText(normalizeText(log.message), 220)}`
+              return `- ${log.who === 'owner' ? 'Owner' : 'Assistant'}: ${clipText(normalizeText(log.message), 220)}`
             })
             .join('\n')
         : '- none'
@@ -877,7 +877,7 @@ export default class PulseManager {
     suppressionSection: string
   }): Promise<PulseMatter[]> {
     const prompt = [
-      'Leon Self-Model Snapshot:',
+      'Assistant Self-Model Snapshot:',
       evidence.selfModelSnapshot || 'none',
       '',
       'Context Files Available:',
@@ -903,9 +903,9 @@ export default class PulseManager {
       usagePurpose: InferencePurpose.Pulse,
       prompt,
       systemPrompt: [
-        'You maintain Leon\'s autonomous pulse queue.',
+        'You maintain the assistant\'s autonomous pulse queue.',
         'Return exactly one JSON object and nothing else.',
-        'Generate only concrete proactive matters Leon can execute autonomously right now without owner clarification.',
+        'Generate only concrete proactive matters the assistant can execute autonomously right now without owner clarification.',
         'Use only the provided memory, context, recent conversation, and self-model signals.',
         'Do not generate destructive, expensive, or socially sensitive actions.',
         'If a matter appears suppressed, declined, stale, duplicated, or weakly evidenced, do not include it.',
@@ -1096,7 +1096,7 @@ export default class PulseManager {
 
     const input = [
       `${PULSE_REACT_SENTINEL} Autonomous task.`,
-      'This task was initiated by Leon proactively.',
+      'This task was initiated by the assistant proactively.',
       'Use current context, memory, and tools to help the owner.',
       'Do not ask the owner for clarification. If you cannot proceed safely with the available evidence, stop briefly and explain the block.',
       `Task: ${matter.turnPrompt}`,
@@ -1389,7 +1389,7 @@ export default class PulseManager {
       `- Summary: ${matter.summary}`,
       `- Why: ${matter.why}`,
       `- Turn prompt: ${matter.turnPrompt}`,
-      `- Leon surfaced message: ${matter.outcome || 'none'}`,
+      `- Assistant surfaced message: ${matter.outcome || 'none'}`,
       '',
       'Owner reply:',
       ownerMessage
@@ -1399,7 +1399,7 @@ export default class PulseManager {
       usagePurpose: InferencePurpose.Pulse,
       prompt,
       systemPrompt: [
-        'You classify the owner\'s reaction to Leon\'s recent autonomous pulse action.',
+        'You classify the owner\'s reaction to the assistant\'s recent autonomous pulse action.',
         'Return exactly one JSON object and nothing else.',
         'Return JSON with this exact shape:',
         '{',
@@ -1413,7 +1413,7 @@ export default class PulseManager {
         '- "accept" means the owner approves or welcomes it.',
         '- "neutral" means unrelated or too ambiguous.',
         '- "preference_memory" should be a short durable owner-preference sentence only when clearly expressed.',
-        '- "behavioral_principle" should be a short first-person Leon adaptation only when a decline implies a future adjustment.'
+        '- "behavioral_principle" should be a short first-person assistant adaptation only when a decline implies a future adjustment.'
       ].join('\n'),
       temperature: 0,
       maxTokens: PULSE_OWNER_REACTION_MAX_TOKENS,
@@ -1686,7 +1686,7 @@ export default class PulseManager {
         : ['- No recent pulse outcomes']
 
     return [
-      '> Leon\'s autonomous pulse queue. Private runtime agenda for proactive action.',
+      '> The assistant\'s autonomous pulse queue. Private runtime agenda for proactive action.',
       '# PULSE',
       `- Enabled: ${state.enabled ? 'true' : 'false'}`,
       `- Interval: ${Math.round(state.intervalMs / 60_000)}m`,

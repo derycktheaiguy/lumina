@@ -111,7 +111,7 @@ class ToolkitConfig:
                 or ":" in profile_name
                 or posixpath.basename(profile_name) != profile_name
                 or ntpath.basename(profile_name) != profile_name):
-            raise ValueError(f'Invalid Leon profile name "{profile_name}".')
+            raise ValueError(f'Invalid Lumina profile name "{profile_name}".')
         cache_key = f"{profile_name}:{toolkit_name}:{tool_name}"
         if not refresh and cache_key in cls._settings_cache:
             return cls._settings_cache[cache_key]

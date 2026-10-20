@@ -44,7 +44,7 @@ export function getProfilePaths(
   profileName = getActiveProfileName()
 ): ProfilePaths {
   if (!isValidProfileName(profileName)) {
-    throw new Error(`Invalid Leon profile name "${profileName}".`)
+    throw new Error(`Invalid Lumina profile name "${profileName}".`)
   }
 
   const name = profileName.trim()

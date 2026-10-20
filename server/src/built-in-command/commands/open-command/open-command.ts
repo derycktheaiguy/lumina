@@ -24,7 +24,7 @@ const OPEN_TARGETS = {
     getPath: () => getProfilePaths().root
   },
   home: {
-    label: 'Leon home folder',
+    label: 'Lumina home folder',
     getPath: () => LEON_HOME_PATH
   }
 } as const
@@ -37,7 +37,7 @@ function getOpenTargetNames(): OpenTargetName[] {
 
 export class OpenCommand extends BuiltInCommand {
   protected override description =
-    'Open a Leon config, secrets, profile, or home path.'
+    'Open a Lumina config, secrets, profile, or home path.'
   protected override icon_name = 'ri-folder-open-line'
   protected override supported_usages = ['/open', '/open <target>']
   protected override help_usage = '/open <target>'

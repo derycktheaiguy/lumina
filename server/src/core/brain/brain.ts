@@ -131,13 +131,13 @@ export default class Brain {
         SOCKET_SERVER.emitToChatClients('tts-interruption')
         // Cancel all the future speeches
         TTS.speeches = []
-        LogHelper.info('Leon got interrupted')
+        LogHelper.info('Lumina got interrupted')
       }
 
       if (isTalkingWithVoice) {
-        LogHelper.info('Leon is talking with voice')
+        LogHelper.info('Lumina is talking with voice')
       } else {
-        LogHelper.info('Leon stopped talking with voice')
+        LogHelper.info('Lumina stopped talking with voice')
       }
     }
 

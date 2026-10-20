@@ -9,6 +9,6 @@ import generateProfileToken from './generate-profile-token'
   try {
     await generateProfileToken()
   } catch (e) {
-    LogHelper.error(`Failed to generate the Leon profile token: ${e}`)
+    LogHelper.error(`Failed to generate the Lumina profile token: ${e}`)
   }
 })()

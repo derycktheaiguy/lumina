@@ -22,7 +22,7 @@ mcp: false
 
 Replace this introduction with the outcome your audience cares about.
 
-<div class="signature">Prepared with Leon</div>
+<div class="signature">Prepared with Lumina</div>
 
 <!-- Introduce the audience, the problem and the desired outcome. -->
 

@@ -1,6 +1,6 @@
-# Create New Skill for Leon AI
+# Create New Skill for Lumina
 
-I'm developing Leon AI, an open-source personal AI assistant. It has a granular structure: skills > actions > tools > functions > binaries.
+I'm developing Lumina, a local-first personal AI assistant. It has a granular structure: skills > actions > tools > functions > binaries.
 
 ## Goal
 

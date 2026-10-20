@@ -100,7 +100,7 @@ export function formatHistoryForCompaction(
   logs: MessageLog[]
 ): string {
   const lines = logs.map((log, index) => {
-    const speaker = log.who === 'owner' ? 'Owner' : 'Leon'
+    const speaker = log.who === 'owner' ? 'Owner' : 'Assistant'
     const message = cleanText(ConversationHistoryHelper.getModelMessage(log))
 
     return `${index + 1}. ${speaker}: ${message}`

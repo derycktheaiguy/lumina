@@ -42,7 +42,7 @@ const CONTEXT_FILES_SOURCE_DIR = path.join(
 )
 const CONTEXT_MANAGER_DIR = path.dirname(fileURLToPath(import.meta.url))
 const CODEBASE_CONTEXT_FILES = new Set([
-  'LEON.md',
+  'LUMINA.md',
   'ARCHITECTURE.md'
 ])
 const GENERATED_AT_LINE_PREFIX = '- Generated at: '

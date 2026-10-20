@@ -67,10 +67,10 @@ import setupGitHooks from './setup-git-hooks'
 const LOCAL_LLM_TARGET_VALUE = 'llamacpp'
 
 /**
- * Create Leon home directories that setup and runtime expect to exist.
+ * Create Lumina home directories that setup and runtime expect to exist.
  */
 async function ensureLeonHomeStructure() {
-  const status = createSetupStatus('Preparing Leon home...').start()
+  const status = createSetupStatus('Preparing Lumina home...').start()
 
   await Promise.all([
     fs.promises.mkdir(LEON_HOME_PATH, { recursive: true }),
@@ -89,7 +89,7 @@ async function ensureLeonHomeStructure() {
     fs.promises.mkdir(PROFILE_TOOLS_PATH, { recursive: true })
   ])
 
-  status.succeed('Leon home: ready')
+  status.succeed('Lumina home: ready')
 }
 
 function isExplicitLocalLLMTarget(value) {

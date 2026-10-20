@@ -1,5 +1,4 @@
 import { spawn } from 'node:child_process'
-import fs from 'node:fs'
 import { TOOL_EXECUTION_MANAGER } from '@/core/tool-manager/tool-execution-manager'
 
 import psList from 'ps-list'
@@ -7,8 +6,6 @@ import kill from 'tree-kill'
 
 import {
   IS_DEVELOPMENT_ENV,
-  IS_PRODUCTION_ENV,
-  IS_TELEMETRY_ENABLED,
   LEON_PROFILE_NAME,
   LANG as LEON_LANG,
   NVIDIA_CUBLAS_PATH,
@@ -43,8 +40,6 @@ import {
   PULSE_MANAGER
 } from '@/core'
 import { shouldIgnoreTCPServerError } from '@/utilities'
-import { Updater } from '@/updater'
-import { Telemetry } from '@/telemetry'
 import { setShutdownHandler } from '@/core/server-lifecycle'
 import { LangHelper } from '@/helpers/lang-helper'
 import { LogHelper } from '@/helpers/log-helper'
@@ -76,7 +71,7 @@ async function listRunningProcesses(): Promise<
 async function bootstrap(): Promise<void> {
   // Scope process replacement to one profile so separate Leon workers can
   // share a runtime without terminating each other during startup.
-  process.title = `leon-${LEON_PROFILE_NAME}`
+  process.title = `lumina-${LEON_PROFILE_NAME}`
   const shouldStartPythonTCPServer = SHOULD_START_PYTHON_TCP_SERVER
 
   // Kill only an existing worker for this profile before starting a new one.
@@ -92,7 +87,7 @@ async function bootstrap(): Promise<void> {
     )
     .forEach((p) => {
       kill(p.pid)
-      LogHelper.info(`Killed existing Leon process: ${p.pid}`)
+      LogHelper.info(`Killed existing Lumina process: ${p.pid}`)
     })
 
   /**
@@ -237,36 +232,6 @@ async function bootstrap(): Promise<void> {
     LogHelper.error(`Context Manager failed to load: ${e}`)
   }
 
-  // Check for updates on startup and every 24 hours
-  if (IS_PRODUCTION_ENV) {
-    Updater.checkForUpdates()
-    setInterval(
-      () => {
-        Updater.checkForUpdates()
-      },
-      1_000 * 3_600 * 24
-    )
-  }
-
-  // Telemetry events
-  if (IS_TELEMETRY_ENABLED) {
-    Telemetry.start()
-
-    // Watch for errors in the error log file and report them to the telemetry service
-    fs.watchFile(LogHelper.ERRORS_FILE_PATH, async () => {
-      const logErrors = await LogHelper.parseErrorLogs()
-      const lastError = logErrors[logErrors.length - 1] || ''
-
-      Telemetry.error(lastError)
-    })
-
-    setInterval(
-      () => {
-        Telemetry.heartbeat()
-      },
-      1_000 * 3_600 * 6
-    )
-  }
   let isShuttingDown = false
   const shutdown = (exitCode = 0): void => {
     if (isShuttingDown) {
@@ -279,10 +244,6 @@ async function bootstrap(): Promise<void> {
 
     if (global.pythonTCPServerProcess?.pid) {
       kill(global.pythonTCPServerProcess.pid as number)
-    }
-
-    if (IS_TELEMETRY_ENABLED) {
-      Telemetry.stop()
     }
 
     const forceExitTimeout = setTimeout(() => {

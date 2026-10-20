@@ -128,7 +128,7 @@ async function main(): Promise<void> {
   const socket = io(url.toString(), { autoConnect: false, reconnection: false })
   try {
     await new Promise<void>((resolve, reject) => {
-      const timeout = setTimeout(() => finish(new Error('Leon client readiness timed out')), CONNECTION_TIMEOUT)
+      const timeout = setTimeout(() => finish(new Error('Lumina client readiness timed out')), CONNECTION_TIMEOUT)
       const finish = (error?: Error): void => {
         clearTimeout(timeout)
         socket.off(EVENTS.ready, onReady)

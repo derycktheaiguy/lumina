@@ -30,7 +30,7 @@ function getModelFileNameFromURL(rawURL: string): string {
 }
 
 export class DownloadCommand extends BuiltInCommand {
-  protected override description = 'Download a supported asset into Leon local folders.'
+  protected override description = 'Download a supported asset into Lumina local folders.'
   protected override icon_name = 'ri-download-cloud-2-line'
   protected override supported_usages = [
     '/download',

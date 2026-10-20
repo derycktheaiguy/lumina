@@ -7,7 +7,7 @@ import { createListResult } from '@/built-in-command/built-in-command-renderer'
 import { requestShutdown } from '@/core/server-lifecycle'
 
 export class StopCommand extends BuiltInCommand {
-  protected override description = 'Stop the current Leon server.'
+  protected override description = 'Stop the current Lumina server.'
   protected override icon_name = 'ri-stop-circle-line'
   protected override supported_usages = ['/stop', '/kill']
   protected override aliases = ['kill']
@@ -33,7 +33,7 @@ export class StopCommand extends BuiltInCommand {
         tone: 'info',
         items: [
           {
-            label: 'Leon is stopping now.'
+            label: 'Lumina is stopping now.'
           }
         ]
       })

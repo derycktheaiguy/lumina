@@ -14,18 +14,20 @@ import path from 'node:path'
  *   tied to the server runtime configuration.
  */
 export const DEFAULT_LEON_PROFILE = 'just-me'
-const LEON_HOME_DIRNAME = '.leon'
+const LUMINA_HOME_DIRNAME = '.lumina'
 
 export const CODEBASE_PATH = path.resolve(
   String(process.env['LEON_CODEBASE_PATH'] || '').trim() || process.cwd()
 )
 
 export const LEON_HOME_PATH = (() : string => {
+  const configuredLuminaHome = String(process.env['LUMINA_HOME'] || '').trim()
   const configuredLeonHome = String(process.env['LEON_HOME'] || '').trim()
+  const configuredHome = configuredLuminaHome || configuredLeonHome
 
-  return configuredLeonHome
-    ? path.resolve(configuredLeonHome)
-    : path.join(os.homedir(), LEON_HOME_DIRNAME)
+  return configuredHome
+    ? path.resolve(configuredHome)
+    : path.join(os.homedir(), LUMINA_HOME_DIRNAME)
 })()
 
 export const LEON_PROFILE_NAME =

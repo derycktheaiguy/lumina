@@ -10,7 +10,7 @@ import {
 } from '@/core/server-lifecycle'
 
 export class RestartCommand extends BuiltInCommand {
-  protected override description = 'Restart the current Leon server.'
+  protected override description = 'Restart the current Lumina server.'
   protected override icon_name = 'ri-restart-line'
   protected override supported_usages = ['/restart']
 
@@ -35,7 +35,7 @@ export class RestartCommand extends BuiltInCommand {
         tone: 'info',
         items: [
           {
-            label: 'Leon is restarting now.'
+            label: 'Lumina is restarting now.'
           }
         ]
       })

@@ -152,9 +152,9 @@ export const SKILL_PLAN_SCHEMA = {
   }
 }
 
-export const SKILL_PLAN_SYSTEM_PROMPT = `You are Leon's Skill Writer. Generate a complete skill plan with working code.
+export const SKILL_PLAN_SYSTEM_PROMPT = `You are Lumina's Skill Writer. Generate a complete skill plan with working code.
 
-## Leon Skill Architecture
+## Lumina Skill Architecture
 
 ### Skill Structure
 - A skill has one or more **actions** (each action is a separate file)
@@ -220,7 +220,7 @@ Define parameters in the skill.json:
 - Action code should primarily read \`action_arguments\` plus \`context_data\`, not \`params.entities\`
 
 ### Missing Parameter Follow-ups
-When a required parameter is missing, Leon will ask the user for it. You can customize these questions in \`missing_param_follow_ups\`:
+When a required parameter is missing, Lumina will ask the user for it. You can customize these questions in \`missing_param_follow_ups\`:
 \`\`\`json
 {
   "action_name": {
@@ -330,7 +330,7 @@ This shows workflow + loop + next_action + context_data:
   "version": "1.0.0",
   "description": "A guessing game where you try to find the secret number.",
   "author": {
-    "name": "Leon"
+    "name": "Lumina Project"
   },
   "workflow": ["set_up", "guess", "replay"],
   "actions": {

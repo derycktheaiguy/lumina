@@ -302,7 +302,7 @@ function createLeonEntry(scenario: MockFeedScenario): LeonFeedEntry {
 }
 
 /**
- * Builds one owner/Leon exchange from the temporary UI scenario commands.
+ * Builds one owner/Lumina exchange from the temporary UI scenario commands.
  */
 export function createMockFeedExchange(query: string): FeedEntry[] {
   const scenario = MOCK_SCENARIO_BY_QUERY.get(query.trim().toLowerCase()) ??

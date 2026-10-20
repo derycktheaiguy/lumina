@@ -10,15 +10,15 @@ enum SignInState {
 const MESSAGES = {
   [SignInState.Connecting]: {
     title: 'Connecting your ChatGPT account…',
-    detail: 'Leon is finishing your sign-in. Please keep this tab open.'
+    detail: 'Lumina is finishing your sign-in. Please keep this tab open.'
   },
   [SignInState.Connected]: {
     title: 'ChatGPT connected',
-    detail: 'You can close this tab and return to Leon.'
+    detail: 'You can close this tab and return to Lumina.'
   },
   [SignInState.Failed]: {
     title: 'Unable to connect ChatGPT',
-    detail: 'Return to Leon and try signing in again.'
+    detail: 'Return to Lumina and try signing in again.'
   }
 }
 
@@ -48,7 +48,7 @@ export function serveChatGPTSignInPage(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChatGPT sign-in · Leon</title>
+  <title>ChatGPT sign-in · Lumina</title>
   <style nonce="${nonce}">
     :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #000; color: #f5f5f7; }
     body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
@@ -67,14 +67,14 @@ export function serveChatGPTSignInPage(
 </head>
 <body data-state="${state}">
   <main>
-    <img src="data:image/svg+xml;base64,${logo}" alt="Leon logo">
-    <p class="brand">Leon AI</p>
+    <img src="data:image/svg+xml;base64,${logo}" alt="Lumina logo">
+    <p class="brand">Lumina</p>
     <div id="status" aria-hidden="true">${completion ? '' : '!'}</div>
     <section aria-live="polite" aria-atomic="true">
       <h1 id="title">${message.title}</h1>
       <p id="detail">${message.detail}</p>
     </section>
-    <noscript><p>Return to Leon to check your connection status.</p></noscript>
+    <noscript><p>Return to Lumina to check your connection status.</p></noscript>
   </main>
   <script nonce="${nonce}">history.replaceState(null, '', location.pathname);</script>
 `)

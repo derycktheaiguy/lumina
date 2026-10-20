@@ -169,7 +169,9 @@ function renderRecallPrompt(result: RecallResult): string {
 function parseConversationPair(content: string): Array<{ who: 'owner' | 'leon', message: string }> {
   const lines = content.split('\n')
   const ownerLine = lines.find((line) => line.startsWith('Owner:'))
-  const leonLine = lines.find((line) => line.startsWith('Leon:'))
+  const assistantLine = lines.find((line) =>
+    line.startsWith('Assistant:') || line.startsWith('Leon:')
+  )
   const records: Array<{ who: 'owner' | 'leon', message: string }> = []
 
   if (ownerLine) {
@@ -179,10 +181,10 @@ function parseConversationPair(content: string): Array<{ who: 'owner' | 'leon', 
     })
   }
 
-  if (leonLine) {
+  if (assistantLine) {
     records.push({
       who: 'leon',
-      message: leonLine.replace(/^Leon:\s*/i, '').trim()
+      message: assistantLine.replace(/^(?:Assistant|Leon):\s*/i, '').trim()
     })
   }
 
@@ -1521,7 +1523,7 @@ export default class MemoryManager {
 
     const prompt = `Conversation turn:
 User: ${normalizedUserMessage}
-Leon: ${normalizedAssistantMessage}
+Assistant: ${normalizedAssistantMessage}
 
 Extract only durable personal memories worth persisting long-term.
 Keep only stable user facts/preferences/commitments likely useful in future conversations.

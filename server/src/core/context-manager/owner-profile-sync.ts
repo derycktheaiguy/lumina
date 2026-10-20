@@ -459,7 +459,7 @@ async function rewriteOwnerDocumentFromTurn(
   try {
     const output = await promptForOwnerDocument(
       prompt,
-      'Maintain a compact durable OWNER.md profile for Leon. Edit the whole document conservatively and accurately.',
+      'Maintain a compact durable OWNER.md profile for the assistant. Edit the whole document conservatively and accurately.',
       getOwnerDocumentOutputBudget(currentDocument),
       OWNER_DOCUMENT_UPDATE_TIMEOUT_MS
     )

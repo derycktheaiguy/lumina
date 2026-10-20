@@ -81,7 +81,7 @@ export function ensureConnectionEncryptionKey(
       const key = Buffer.from(storedKey, 'base64')
 
       if (key.length !== 32 || key.toString('base64') !== storedKey) {
-        throw new Error('Leon connection encryption key has an invalid length.')
+        throw new Error('Lumina connection encryption key has an invalid length.')
       }
 
       return key
