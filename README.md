@@ -1,3 +1,8 @@
+> [!NOTE]
+> This branch is the foundation of **Lumina**, a local-first personal-assistant
+> fork with user-selected identity, opt-in telemetry, configurable appearance,
+> and multiple local or hosted model backends. See [LUMINA.md](./LUMINA.md).
+
 <p align="center">
   <a href="https://getleon.ai"><img width="800" src="https://getleon.ai/img/hero-animation.gif" /></a>
 </p>

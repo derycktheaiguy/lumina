@@ -1,21 +1,27 @@
 {
-  "name": "leon",
+  "name": "lumina-assistant",
   "version": "1.0.0-beta.10+dev",
-  "description": "Server, skills and web app of the Leon personal assistant",
+  "description": "Local-first personal assistant with user-selected identity and multiple AI backends",
   "author": {
     "name": "Louis Grenard",
     "email": "louis@getleon.ai",
     "url": "https://x.com/grenlouis"
   },
+  "contributors": [
+    {
+      "name": "derycktheaiguy",
+      "url": "https://github.com/derycktheaiguy"
+    }
+  ],
   "license": "MIT",
-  "homepage": "https://getleon.ai",
+  "homepage": "https://github.com/derycktheaiguy/lumina",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/leon-ai/leon.git"
+    "url": "git+https://github.com/derycktheaiguy/lumina.git"
   },
   "bugs": {
-    "url": "https://github.com/leon-ai/leon/issues"
+    "url": "https://github.com/derycktheaiguy/lumina/issues"
   },
   "engines": {
     "node": ">=24.0.0"

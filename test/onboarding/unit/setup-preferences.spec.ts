@@ -6,12 +6,16 @@ import { FellowAuthType, type FellowConnection } from '@/core/llm-manager/fellow
 import { LLMProviders } from '@/core/llm-manager/types'
 
 const setup = vi.hoisted(() => ({
-  fellows: vi.fn(), remote: vi.fn(), prompt: vi.fn(), info: vi.fn(), account: vi.fn()
+  fellows: vi.fn(), remote: vi.fn(), prompt: vi.fn(), info: vi.fn(), account: vi.fn(),
+  identity: vi.fn()
 }))
 vi.mock('@@/scripts/setup/setup-fellows', () => ({
   default: setup.fellows, setupModelAccount: setup.account
 }))
 vi.mock('@@/scripts/setup/setup-remote-llm', () => ({ default: setup.remote }))
+vi.mock('@@/scripts/setup/setup-assistant-identity', () => ({
+  setupAssistantIdentity: setup.identity
+}))
 vi.mock('@@/scripts/setup/setup-ui', () => ({
   SetupUI: { info: setup.info }, setupConsola: { prompt: setup.prompt }
 }))
@@ -83,11 +87,14 @@ describe('setup preferences', () => {
 
   it('discovers fellows first and skips manual/local questions after selection', async () => {
     setup.fellows.mockResolvedValueOnce({ fellowAccount: 'openai.example' })
+    setup.identity.mockResolvedValueOnce('Lumina')
     const preferences = await setupPreferences(capability, existing, installed)
 
     expect(preferences.fellowAccount).toBe('openai.example')
     expect(preferences.setupLocalAI).toBe(false)
     expect(preferences.setupVoice).toBe(false)
+    expect(preferences.assistantName).toBe('Lumina')
+    expect(setup.identity).toHaveBeenCalledOnce()
     expect(setup.prompt).not.toHaveBeenCalled()
     expect(setup.remote).not.toHaveBeenCalled()
   })
@@ -96,6 +103,7 @@ describe('setup preferences', () => {
     setup.fellows.mockResolvedValueOnce(null)
     setup.prompt.mockResolvedValueOnce(false)
     setup.remote.mockResolvedValueOnce({ remoteLLMProvider: 'openai', remoteLLMModel: 'example' })
+    setup.identity.mockResolvedValueOnce('Nova')
     const preferences = await setupPreferences(capability, existing, installed)
 
     expect(setup.prompt).toHaveBeenCalledExactlyOnceWith('Do you want me to set up local AI now?', {
@@ -105,6 +113,7 @@ describe('setup preferences', () => {
       .toBeLessThan(setup.prompt.mock.invocationCallOrder.at(-1)!)
     expect(preferences.remoteLLMProvider).toBe('openai')
     expect(preferences.setupVoice).toBe(false)
+    expect(preferences.assistantName).toBe('Nova')
   })
 
   it('links OpenRouter in manual setup without asking for a model or key', async () => {

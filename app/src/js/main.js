@@ -54,8 +54,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     const mic = document.querySelector('#mic-button')
     const v = document.querySelector('#version small')
     const infoButton = document.querySelector('#info')
+    const assistantName = response.data.assistant?.name || 'Lumina'
+    const primaryColor = response.data.appearance?.primary_color || '#22D3EE'
+    const accentColor = response.data.appearance?.accent_color || '#8B5CF6'
+
+    document.title = assistantName
+    const assistantBrand = document.querySelector('#assistant-brand')
+    if (assistantBrand) {
+      assistantBrand.textContent = assistantName
+    }
+    document.documentElement.style.setProperty('--blue-color', primaryColor)
+    document.documentElement.style.setProperty('--pink-color', accentColor)
+    document.querySelectorAll('#blue-neon-1 circle, #blue-neon-2 circle')
+      .forEach((circle) => circle.setAttribute('stroke', primaryColor))
+    document.querySelectorAll('#pink-neon-1 circle')
+      .forEach((circle) => circle.setAttribute('stroke', accentColor))
+    const blurCircles = document.querySelectorAll('#purple-neon-blur circle')
+    blurCircles[0]?.setAttribute('stroke', accentColor)
+    blurCircles[1]?.setAttribute('stroke', primaryColor)
+
     const client = new Client(config.app, serverUrl, input, {
-      activeSessionId: sessionsResponse.data.active_session_id
+      activeSessionId: sessionsResponse.data.active_session_id,
+      assistantName
     })
     const sessionsPanel = new SessionsPanel({
       serverUrl,
@@ -92,6 +112,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     window.leonConfigInfo = response.data
     const infoKeys = [
+      'assistant',
+      'appearance',
       'timeZone',
       'telemetry',
       'gpu',

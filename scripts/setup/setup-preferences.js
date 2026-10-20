@@ -1,6 +1,14 @@
 import { SetupUI, setupConsola } from './setup-ui'
 import setupRemoteLLM from './setup-remote-llm'
 import setupFellows from './setup-fellows'
+import { setupAssistantIdentity } from './setup-assistant-identity'
+
+async function withAssistantIdentity(preferences) {
+  return {
+    ...preferences,
+    assistantName: await setupAssistantIdentity()
+  }
+}
 
 /**
  * Ask lightweight setup questions so users can skip optional downloads.
@@ -17,7 +25,8 @@ export default async function setupPreferences(
     remoteLLMProvider: '',
     remoteLLMModel: '',
     remoteLLMAPIKeyEnv: '',
-    remoteLLMAPIKey: ''
+    remoteLLMAPIKey: '',
+    assistantName: ''
   }
 
   if (
@@ -68,25 +77,28 @@ export default async function setupPreferences(
     const fellowPreferences = await setupFellows()
 
     if (fellowPreferences) {
-      return { ...defaultPreferences, ...fellowPreferences }
+      return await withAssistantIdentity({
+        ...defaultPreferences,
+        ...fellowPreferences
+      })
     }
   }
 
   if (!localAICapability.canInstallLocalAI) {
     if (!hasUsableExistingLLMChoice) {
-      return {
+      return await withAssistantIdentity({
         ...defaultPreferences,
         // setupVoice: hasInstalledVoice,
         ...(await setupRemoteLLM())
-      }
+      })
     }
 
-    return {
+    return await withAssistantIdentity({
       ...defaultPreferences,
       setupLocalAI: hasInstalledLocalAI,
       // setupVoice: hasInstalledVoice
       setupVoice: false
-    }
+    })
   }
 
   // if (!hasInstalledLocalAI || !hasInstalledVoice) {
@@ -131,5 +143,5 @@ export default async function setupPreferences(
     ...remoteLLMPreferences
   }
 
-  return preferences
+  return await withAssistantIdentity(preferences)
 }

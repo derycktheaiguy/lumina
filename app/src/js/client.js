@@ -2,7 +2,7 @@ import { io } from 'socket.io-client'
 
 import Chatbot from './chatbot'
 import VoiceEnergy from './voice-energy'
-import { ASR_DISABLED_MESSAGE, INIT_MESSAGES } from './constants'
+import { ASR_DISABLED_MESSAGE, getInitMessages } from './constants'
 import handleSuggestions from './suggestion-handler.js'
 import { formatToolDuration } from '../../../web-app/src/utils/format-tool-duration.ts'
 import { CompletionFailureKind } from '../../../server/src/core/llm-manager/types.ts'
@@ -32,6 +32,7 @@ export default class Client {
     this.serverUrl = serverUrl
     this.socket = io(this.serverUrl, { withCredentials: true })
     this.activeSessionId = options.activeSessionId || null
+    this.assistantName = options.assistantName || 'Lumina'
     this.history = localStorage.getItem('history')
     this.parsedHistory = []
     this.chatbot = new Chatbot(this.socket, this.serverUrl, this.activeSessionId)
@@ -76,7 +77,7 @@ export default class Client {
       return
     }
 
-    moodContainer.textContent = `Leon's mood: ${mood.emoji}`
+    moodContainer.textContent = `${this.assistantName}'s mood: ${mood.emoji}`
     moodContainer.setAttribute('title', mood.type)
   }
 
@@ -180,8 +181,10 @@ export default class Client {
   }
 
   async sendInitMessages() {
-    for (let i = 0; i < INIT_MESSAGES.length; i++) {
-      const messages = INIT_MESSAGES[i]
+    const initMessages = getInitMessages(this.assistantName)
+
+    for (let i = 0; i < initMessages.length; i++) {
+      const messages = initMessages[i]
       const message = messages[Math.floor(Math.random() * messages.length)]
       const sendingDelay = Math.floor(Math.random() * 2000) + 1000
       const typingFactorDelay = Math.floor(Math.random() * 4) + 2

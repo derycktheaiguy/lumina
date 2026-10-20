@@ -1,6 +1,6 @@
-export const INIT_MESSAGES = [
+export const getInitMessages = (assistantName = 'Lumina') => [
   [
-    'Hi, I\'m Leon, your open-source personal assistant. I\'m still evolving, but I\'m here to help.'
+    `Hi, I'm ${assistantName}, your local-first personal assistant. I'm still evolving, but I'm here to help.`
   ],
   [
     `Want to follow the project?
@@ -14,9 +14,9 @@ export const INIT_MESSAGES = [
 That's where people will help shape the ecosystem and build what comes next.`
   ],
   [
-    'Leon is built independently in spare time. If you want to help accelerate development, you can support the project here: http://sponsor.getleon.ai/'
+    'This assistant is built on the open-source Leon project. If you want to support upstream development: http://sponsor.getleon.ai/'
   ]
 ]
 
 export const ASR_DISABLED_MESSAGE =
-  'Voice mode is not enabled yet. Run /voice setup from the chat, wait for the resources to install, then restart Leon by using /restart.'
+  'Voice mode is not enabled yet. Run /voice setup from the chat, wait for the resources to install, then restart Lumina by using /restart.'

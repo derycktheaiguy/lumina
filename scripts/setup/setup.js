@@ -194,6 +194,16 @@ async function syncLLMSetupChoice(preferences) {
 
   await CONFIG_MANAGER.setValue(['llm', 'default'], null)
 }
+
+async function syncAssistantIdentity(preferences) {
+  const assistantName = typeof preferences.assistantName === 'string'
+    ? preferences.assistantName.trim()
+    : ''
+
+  if (assistantName) {
+    await CONFIG_MANAGER.setValue(['assistant', 'name'], assistantName)
+  }
+}
 // Do not load ".env" file because it is not created yet
 
 /**
@@ -295,6 +305,8 @@ async function syncLLMSetupChoice(preferences) {
     await generateJSONSchemas()
     currentStep = 'setupConfig'
     await setupConfig()
+    currentStep = 'syncAssistantIdentity'
+    await syncAssistantIdentity(preferences)
     currentStep = 'syncLLMSetupChoice'
     await syncLLMSetupChoice(preferences)
     currentStep = 'setupCore'

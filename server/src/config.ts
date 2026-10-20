@@ -23,6 +23,13 @@ type OptionalStringConfigValue = LeonConfig['llm']['default']
 
 const DEFAULT_CONFIG: LeonConfig = {
   language: 'en-US',
+  assistant: {
+    name: 'Lumina'
+  },
+  appearance: {
+    primary_color: '#22D3EE',
+    accent_color: '#8B5CF6'
+  },
   server: {
     host: 'http://localhost',
     port: 5_366
@@ -85,7 +92,7 @@ const DEFAULT_CONFIG: LeonConfig = {
   },
   time_zone: null,
   after_speech_enabled: false,
-  telemetry_enabled: true,
+  telemetry_enabled: false,
   python_tcp_server: {
     host: '127.0.0.1',
     port: 5_367
@@ -458,6 +465,7 @@ class ConfigManager {
 
   private syncProcessEnv(config: LeonConfig): void {
     process.env['LEON_LANG'] = config.language
+    process.env['LEON_ASSISTANT_NAME'] = config.assistant.name
     process.env['LEON_HOST'] = config.server.host
     process.env['LEON_PORT'] = String(config.server.port)
     process.env['LEON_ROUTING_MODE'] = config.routing.mode

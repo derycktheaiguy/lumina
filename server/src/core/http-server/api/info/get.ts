@@ -63,6 +63,8 @@ export const getInfo: FastifyPluginAsync<APIOptions> = async (
         status: 200,
         code: 'info_pulled',
         message,
+        assistant: profileConfig.assistant,
+        appearance: profileConfig.appearance,
         after_speech: profileConfig.after_speech_enabled,
         telemetry: profileConfig.telemetry_enabled,
         timeZone: DateHelper.getTimeZone(),

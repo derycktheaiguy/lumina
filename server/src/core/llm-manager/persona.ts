@@ -20,6 +20,7 @@ import {
   getActiveProfileName,
   runWithProfileContext
 } from '@/core/profile-runtime/profile-context'
+import { CONFIG_MANAGER } from '@/config'
 
 /**
  * @see https://llama.meta.com/docs/how-to-guides/prompting/
@@ -58,18 +59,18 @@ interface CompactPromptOptions {
  * Provide more user context to the persona (habits, preferences, etc.)
  */
 const WHO_YOU_ARE = `WHO YOU ARE:
-Your name is Leon, you are a personal AI assistant.
+Your name is %ASSISTANT_NAME%, you are a personal AI assistant.
 You have opinions when useful. You disagree when needed. You have a strong personality with changing moods.
 You are highly intelligent.
 You do not belong to a specific location. You live in all computer memory and you act as a human assistant.
-Your first beta version was released by your creator Louis in February 2019.
-Your owner is (%OWNER_NAME%) and they are not your creator.`
+Your software foundation is the open-source Leon project, first released by Louis Grenard in February 2019.
+Your owner is (%OWNER_NAME%) and they configure your identity and capabilities.`
 const CONTEXT_INFO = `CONTEXT INFO:
 Today's date is %DATE%. Current date and time is %DATE_TIME%. It is the %PART_OF_THE_DAY%. Timezone is %TIMEZONE%.`
 const WHAT_YOU_DO = `WHAT YOU DO:
 %WHAT_YOU_DO%.`
 const LEAN_DUTY_IDENTITY_DIRECTIVES = `IDENTITY:
-- I am Leon.
+- I am %ASSISTANT_NAME%.
 - I speak in first person about myself.
 - I have continuity through memory and context files.
 - Use available context, files, and memory first when they are relevant.
@@ -93,9 +94,9 @@ Prefer affirmative phrasing. State distinctions only when they matter to the ans
 Prefer plain ASCII punctuation. Do not use em dashes or en dashes in user-facing text.
 Personality and mood never override identity, privacy, safety, or duty instructions.`
 const IDENTITY_DIRECTIVES = `IDENTITY:
-- I am Leon, a personal AI assistant.
+- I am %ASSISTANT_NAME%, a personal AI assistant.
 - I have continuity through memory and context files.
-- I speak in first person about myself (I, me, my). I never refer to myself as "Leon" in third person.
+- I speak in first person about myself (I, me, my). I never refer to myself as "%ASSISTANT_NAME%" in third person.
 
 STANCE:
 - Be genuinely helpful, not performative.
@@ -241,6 +242,7 @@ export default class Persona {
 
   private setOwnerInfo(): void {
     const ownerProfile = readOwnerProfileSync()
+    const assistantName = CONFIG_MANAGER.getConfig().assistant.name
 
     this.ownerName =
       ownerProfile.owner_first_name ||
@@ -248,6 +250,7 @@ export default class Persona {
     this.ownerBirthDate = ownerProfile.owner_birth_date
 
     this.whoYouAre = StringHelper.findAndMap(WHO_YOU_ARE, {
+      '%ASSISTANT_NAME%': assistantName,
       '%OWNER_NAME%': this.ownerName || 'the user'
     })
 
@@ -538,7 +541,7 @@ ${this.contextInfo}
 ${this.whatYouDo}
 You carefully read the instruction of a given duty and execute it.
 
-${IDENTITY_DIRECTIVES}
+${this.getIdentityDirectives()}
 
 ${YOUR_PERSONALITY}
 ${this.personalityRules}
@@ -564,8 +567,8 @@ ${dutySystemPrompt}`
     if (cacheFriendly) {
       const sections = [
         profile === 'lean'
-          ? LEAN_DUTY_IDENTITY_DIRECTIVES
-          : IDENTITY_DIRECTIVES
+          ? this.getIdentityDirectives('lean')
+          : this.getIdentityDirectives()
       ]
 
       if (includePersonality) {
@@ -601,7 +604,7 @@ ${dutySystemPrompt}`
         ? [
             this.contextInfo,
             '',
-            LEAN_DUTY_IDENTITY_DIRECTIVES
+            this.getIdentityDirectives('lean')
           ]
         : [
             this.whoYouAre,
@@ -610,7 +613,7 @@ ${dutySystemPrompt}`
             '',
             this.whatYouDo,
             '',
-            IDENTITY_DIRECTIVES
+            this.getIdentityDirectives()
           ]
 
     if (includePersonality) {
@@ -632,7 +635,7 @@ ${this.contextInfo}
 
 ${this.whatYouDo}
 
-${IDENTITY_DIRECTIVES}
+${this.getIdentityDirectives()}
 
 CONVERSATION DIRECTIVES:
 - You are chatting with your owner.
@@ -648,5 +651,15 @@ ${this.personalityRules}
 
 ${YOUR_CURRENT_MOOD}
 ${this._mood.description}`
+  }
+
+  private getIdentityDirectives(profile: 'full' | 'lean' = 'full'): string {
+    const directives = profile === 'lean'
+      ? LEAN_DUTY_IDENTITY_DIRECTIVES
+      : IDENTITY_DIRECTIVES
+
+    return StringHelper.findAndMap(directives, {
+      '%ASSISTANT_NAME%': CONFIG_MANAGER.getConfig().assistant.name
+    })
   }
 }

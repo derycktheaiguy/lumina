@@ -5,6 +5,15 @@
 
 language: en-US
 
+# User-facing identity. Internal Leon protocol names remain unchanged for compatibility.
+assistant:
+  name: Lumina
+
+# Hex colors used by the web interface and animated orb.
+appearance:
+  primary_color: '#22D3EE'
+  accent_color: '#8B5CF6'
+
 server:
   host: http://localhost
   port: 5366
@@ -144,7 +153,10 @@ voice:
 
 time_zone: null
 after_speech_enabled: false
-telemetry_enabled: true
+# Lumina is local-first. Set this to true only if you explicitly want to share
+# diagnostics and usage data, which can include processed utterance content,
+# with the upstream Leon project.
+telemetry_enabled: false
 
 client_interface:
   # Extra origins allowed to connect to Leon from browser-like clients.

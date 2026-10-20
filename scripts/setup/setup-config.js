@@ -239,6 +239,7 @@ async function migrateLegacyConfigValues(document, shouldOverwriteScalarValues) 
   const envValues = await readLegacyDotEnvVariables()
   const mappings = [
     ['LEON_LANG', ['language'], (value) => value.trim()],
+    ['LEON_ASSISTANT_NAME', ['assistant', 'name'], (value) => value.trim()],
     ['LEON_HOST', ['server', 'host'], (value) => value.trim()],
     ['LEON_PORT', ['server', 'port'], toPort],
     ['LEON_HTTP_PLUGINS', ['http_plugins', 'enabled'], toBoolean],

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const syncedEnvKeys = [
   'LEON_LANG',
+  'LEON_ASSISTANT_NAME',
   'LEON_HOST',
   'LEON_PORT',
   'LEON_ROUTING_MODE',
@@ -94,6 +95,8 @@ describe('ConfigManager', () => {
   it('defaults to agent routing and preserves explicit modes on reload', async () => {
     const configManager = await loadConfigManager()
     expect(configManager.getConfig().routing.mode).toBe('agent')
+    expect(configManager.getConfig().assistant.name).toBe('Lumina')
+    expect(configManager.getConfig().telemetry_enabled).toBe(false)
     expect(process.env['LEON_ROUTING_MODE']).toBe('agent')
 
     for (const mode of ['smart', 'controlled', 'agent']) {
@@ -137,6 +140,13 @@ describe('ConfigManager', () => {
 
     const profileConfig = {
       language: 'fr-FR',
+      assistant: {
+        name: 'Aurore'
+      },
+      appearance: {
+        primary_color: '#123456',
+        accent_color: '#ABCDEF'
+      },
       server: {
         host: 'http://127.0.0.1',
         port: 5_499
@@ -289,6 +299,7 @@ describe('ConfigManager', () => {
 
     expect(configManager.getConfig()).toEqual(profileConfig)
     expect(process.env['LEON_LANG']).toBe('fr-FR')
+    expect(process.env['LEON_ASSISTANT_NAME']).toBe('Aurore')
     expect(process.env['LEON_HOST']).toBe('http://127.0.0.1')
     expect(process.env['LEON_PORT']).toBe('5499')
     expect(process.env['LEON_ROUTING_MODE']).toBe('controlled')

@@ -60,6 +60,13 @@ const llmModelSetting = strictObject({
 
 export const configSchemaObject = strictObject({
   language: Type.String({ minLength: 1 }),
+  assistant: strictObject({
+    name: Type.String({ minLength: 1, maxLength: 64 })
+  }),
+  appearance: strictObject({
+    primary_color: Type.String({ pattern: '^#[0-9A-Fa-f]{6}$' }),
+    accent_color: Type.String({ pattern: '^#[0-9A-Fa-f]{6}$' })
+  }),
   server: strictObject({
     public_url: Type.Optional(Type.String({ format: 'uri' })),
     host: Type.String({ minLength: 1 }),

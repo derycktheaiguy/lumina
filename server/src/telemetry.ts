@@ -1,4 +1,5 @@
 import os from 'node:os'
+import { randomUUID } from 'node:crypto'
 
 import type { Os } from 'getos'
 import axios from 'axios'
@@ -29,7 +30,7 @@ import { SystemHelper } from '@/helpers/system-helper'
 import { SkillDomainHelper } from '@/helpers/skill-domain-helper'
 import { LogHelper } from '@/helpers/log-helper'
 
-interface PostIntallResponse {
+interface PostInstallResponse {
   instanceID: string
   birthDate: number
 }
@@ -48,17 +49,34 @@ export class Telemetry {
     timeout: 7_000
   })
 
-  public static async postInstall(): Promise<PostIntallResponse | unknown> {
+  public static async postInstall(): Promise<PostInstallResponse> {
+    if (!IS_TELEMETRY_ENABLED) {
+      return {
+        instanceID: this.instanceID || randomUUID(),
+        birthDate: Date.now()
+      }
+    }
+
     try {
       const { data } = await this.axios.post('/on-post-install', {
         instanceID: this.instanceID,
         isGitpod: IS_GITPOD
       })
 
-      return data
+      if (
+        typeof data?.instanceID === 'string' &&
+        typeof data?.birthDate === 'number'
+      ) {
+        return data
+      }
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (e) {
-      return {}
+      // Fall back to a local identifier when the optional service is offline.
+    }
+
+    return {
+      instanceID: this.instanceID || randomUUID(),
+      birthDate: Date.now()
     }
   }
 
