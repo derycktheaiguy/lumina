@@ -21,12 +21,12 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      # Scheduled workflows are loaded from the default branch, but Leon's
-      # integration work lands on develop before it reaches a release branch.
-      - name: Check out Leon
+      # Scheduled workflows are loaded from the default branch. Lumina's
+      # default branch is main; there is no separate develop branch.
+      - name: Check out Lumina
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'schedule' && 'develop' || github.ref }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
 
       - name: Use Node.js
         uses: actions/setup-node@v6
